@@ -1,1 +1,34 @@
+# OriginPass
 
+**Prove where a product came from, without having to trust the seller.**
+
+OriginPass is a web application that issues a verifiable digital passport for every physical product and records each change of custody along its journey. A buyer scans a QR code and sees whether the product is genuine, who made it, and the path it took to reach the shelf. No account is needed to check.
+
+The project is being built for ST0251 Proyecto Integrador 1, 2026-2, at Universidad EAFIT.
+
+## Wiki index
+
+| Page | Contents |
+|---|---|
+| [Team](Team) | Who is working on the project and in which role |
+| [Project Overview](Project-Overview) | What the product is, who it serves, and how it works |
+| [Product Vision Board](Product-Vision-Board) | Vision, target group, needs, product and business goals |
+| [Problem Validation](Problem-Validation) | Evidence collected to confirm the problem is real |
+| [Requirements Specification](Requirements-Specification) | Functional, usability and logical database requirements |
+| [Requirements Prioritisation](Requirements-Prioritisation) | MoSCoW prioritisation and sprint assignment |
+| [Domain Model](Domain-Model) | Entities, relationships and state machines |
+| [Deliverable 1](Deliverable-1) | Project definition and software requirements specification |
+| [Weekly Meetings](Weekly-Meetings) | Weekly progress records |
+| [Retrospectives](Retrospectives) | What to continue, start and stop doing |
+| [Activities and Homeworks](Activities-and-Homeworks) | Class assignments |
+
+## Current status
+
+Sprint 1 of 4. The sprint calendar set by the course is:
+
+| Sprint | Dates | Review |
+|---|---|---|
+| 1 | 15 July – 11 August 2026 | 11 August |
+| 2 | 12 August – 8 September 2026 | 8 September |
+| 3 | 9 September – 13 October 2026 | 13 October |
+| 4 | 14 October – 10 November 2026 | Final presentations, 3 and 10 November |
