@@ -112,42 +112,48 @@ Steps 3, 7 and 11 are the ones worth pausing on: each is a requirement the video
 
 ## How it is produced
 
-The video is built by a script rather than recorded by hand. `video/` in the code repository holds the pipeline; `video/README.md` explains each part.
+The slides and the walkthrough are built by a script; **the narration is recorded by me**. `video/` in the code repository holds the pipeline and `video/README.md` explains each part.
 
 | Stage | What it does |
 |---|---|
-| `narrate.py` | Speaks each section in Colombian Spanish and measures how long the speech turned out to be |
 | `slides.py` | Builds each slide as HTML and renders it in a headless browser at 1920×1080 |
 | `record_demo.py` | Drives the real application through a browser and records the walkthrough |
+| `reference.py` | Writes the recording guide: what to read per section and roughly how long it should take |
+| `voiceover.py` | Measures my recordings and writes the timing everything else follows |
 | `assemble.py` | Composites the three and writes the MP4 and a subtitle file |
+
+### Recording it
+
+`python video/reference.py` writes `build/recording-guide.md` — twelve sections, the text to read in each, and a target length. Record one file per section into `video/voice/`, named after the section id. One file per section rather than a single take, so a section can be redone without re-recording the rest.
+
+### Building it
 
 ```bash
 docker compose up -d db && python manage.py migrate && python manage.py seed_demo
-python manage.py runserver 8765     # in one terminal
-python video/build.py               # in another
+python manage.py runserver 8765          # in one terminal
+
+python video/build.py --preview          # silent, to check the visuals first
+python video/build.py                    # the finished video, with my narration
 ```
 
-**No duration is written by hand.** Each section is spoken first and timed; every slide is then held for exactly as long as its own narration, and the walkthrough is fitted to the narration that plays over it. Changing a sentence in the script re-times the whole video on the next build. This is the reason for building it this way rather than editing a timeline: the video can be regenerated whenever the product or the script changes, at no cost.
+**No duration is written by hand.** Each recording is measured, and every slide is then held for exactly as long as the sentence spoken over it; the walkthrough is stretched or compressed to fit the narration that plays over it. Re-recording a section re-times the video on the next build. That is the reason for building it this way rather than editing a timeline: the video can be regenerated whenever the product, the script or a recording changes, at no cost.
 
-**The narration voice** is `es-CO-GonzaloNeural`, a Colombian Spanish neural voice, spoken 8 per cent below the default rate. To narrate it in your own voice instead, drop one audio file per section into `video/build/audio/` under the same names and run the pipeline without the narration stage.
-
-## Current build
+## The plan
 
 | | |
 |---|---|
-| Length | 6 minutes 8 seconds, inside the five to seven the deliverable asks for |
-| Resolution | 1920×1080, 30 fps, H.264 with AAC audio |
-| Size | 10.4 MB |
-| Subtitles | `OriginPass-Entrega-1.srt`, 60 cues covering the whole video |
 | Sections | 11 slides and one recorded walkthrough of the running application |
+| Length at the reference pace | about 6 minutes, inside the five to seven the deliverable asks for |
+| Resolution | 1920×1080, 30 fps, H.264 with AAC audio |
+| Subtitles | generated from the script text across each section's measured duration |
 
 ### One known gap
 
-The narration is in Spanish and the interface shown in the walkthrough is still in English. Rendering the interface in Spanish is UR04, which belongs to Sprint 2, so this is the state the product is genuinely in rather than something hidden. Once that requirement is delivered, rebuilding the video with one command picks up the translated interface without any of the narration or the slides being touched.
+The narration is in Spanish and the interface shown in the walkthrough is still in English. Rendering the interface in Spanish is UR04, which belongs to Sprint 2, so this is the state the product is genuinely in rather than something hidden. Once that requirement is delivered, rebuilding picks up the translated interface without the narration or the slides being touched.
 
 ## Before submitting
 
-Watch it once at full length. Check that the walkthrough segment still matches what the narration says over it, since the two are timed independently and a change to either moves the alignment.
+Watch it once at full length. Check that the walkthrough segment still matches what is said over it, since the two are timed independently and re-recording that section moves the alignment.
 
 ## Link
 
