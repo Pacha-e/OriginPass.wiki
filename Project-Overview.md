@@ -58,7 +58,7 @@ The last of those is the interesting one. A passport scanned in Medellín and in
 
 Built: company verification with both tracks, product passports with QR, public verification, chain of custody, scan analytics with duplicate detection, revocation and audit.
 
-Not built, and why: blockchain anchoring (the guarantee is met in the application), payments (the product is being validated, not sold), a native app (the whole point is that no install is needed), automated registry integration (depends on access outside the project).
+Not built, and why: records on a blockchain (a ledger proves a record did not change, not that it was true when written; records are signed and chained in the application instead, and publishing the chain head externally is the Sprint 4 option — see the [Domain Model](Domain-Model)), payments (the product is being validated, not sold), a native app (the whole point is that no install is needed), automated registry integration (depends on access outside the project).
 
 ## Related pages
 

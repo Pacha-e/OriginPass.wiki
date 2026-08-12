@@ -95,7 +95,7 @@ Naming what is not being built prevents scope from creeping back in.
 
 | Item | Reason |
 |---|---|
-| Blockchain anchoring of passport records | The prototype used it; the guarantee it provided is met here by server-side signing plus an append-only audit log, without the operational cost of a testnet |
+| Running the records on a blockchain | A ledger guarantees a record was not changed, not that it was true when written. The claim enters the system at company verification, which is human either way. Records are signed and chained in the application instead; see the [Domain Model](Domain-Model) |
 | Payments or subscription billing | The product is being validated, not commercialised, during this semester |
 | A native mobile application | Verification must work in a phone browser with no install, which is the point |
 | Automated integration with chamber of commerce registries | Depends on access to systems outside the project |

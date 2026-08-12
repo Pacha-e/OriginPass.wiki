@@ -164,4 +164,42 @@ Revocation is final. A revoked product accepts no custody transfer (FR39).
 
 **Why the chain is append-only.** The value of a custody record is that it cannot be rewritten after the fact. Corrections are made by appending a new transfer, never by editing an old one. The same reasoning governs the audit log.
 
-**What replaces the blockchain.** The prototype this project builds on stored passport hashes on a public chain. Here the same guarantee is met inside the application: the identifying fields of a product are hashed at registration, custody and audit records are append-only, and every negative decision carries a stored reason. The property that matters is that history cannot be silently rewritten, and that can be enforced without the operational cost of a testnet.
+## What replaces the blockchain, and what it is actually worth
+
+The prototype this project builds on stored passport hashes on a public chain. This version does not. The reasoning below is stated in full because it is the foundation the whole product rests on, and an earlier version of this page overstated what had been built.
+
+### The threat, named
+
+A record is worth something only if a reader can tell whether it has been changed since it was written. Three parties could change it:
+
+| Who | What they can reach |
+|---|---|
+| A stranger | Nothing directly; they go through the application |
+| Someone who reaches the database | Every row, through SQL that never runs application code |
+| Whoever runs the server | The database **and** the signing key |
+
+### What is built
+
+**Signed, not hashed.** Every product carries a signature over its identifying fields, and every audit entry and custody record carries one over its own contents. The signature is an HMAC-SHA256 keyed from `SECRET_KEY`, which lives in the application's environment and not in the database. This matters: a plain hash over the same columns could be recomputed by anyone able to write to them, so an edited row could be left looking untouched. That was the state of this project until it was measured and found wanting.
+
+**Chained.** Each audit entry carries the signature of the entry before it, and each custody record the signature of the previous handover of the same product. Rewriting one row invalidates its own signature; removing one leaves a gap where the links no longer meet. Neither is prevented — a model can only refuse what goes through it, and raw SQL does not — but both become visible.
+
+**Checkable on demand.** `python manage.py verify_integrity` walks the trail, every product signature and every chain of custody, and names the first record that does not hold up.
+
+### What this gives, stated precisely
+
+Tampering by anyone holding **only the database** is detectable. That covers a stolen dump, a compromised database account, a careless migration and a bug in the application layer.
+
+It does **not** cover whoever runs the server, who holds the key as well and can therefore rebuild the whole chain so that it verifies. For a product whose argument is that a buyer should not have to trust the seller, needing to trust the operator is a real limit, and it is recorded here rather than papered over.
+
+### What would close it, and why it is not blockchain
+
+The gap closes by publishing the head of the chain somewhere the operator does not control, so that a rebuilt chain no longer matches what was published. One hash, periodically. A timestamping authority under RFC 3161 does it, and so does a public ledger.
+
+Anchoring on a chain is therefore a reasonable **future option**, and it is the only part of the prototype's design worth keeping. Running the product's records on a chain is not, for a reason that has nothing to do with cost:
+
+> A ledger guarantees that a record was not changed. It does not guarantee that the record was true when it was written.
+
+An artisan registering a product that is not what they claim produces an immutable record of a false claim. Someone photographing a QR code and reprinting it is not stopped by any ledger. The trust in OriginPass is anchored where the claim enters the system — the verification of the company, through a Chamber of Commerce code or through a person reviewing an artisan application — and that step is human and off-chain either way. The prototype had exactly this property: `RegistroEmpresas.sol` had an `administrador` who approved companies, on chain, by hand.
+
+Moving the records onto a chain would relocate trust from the operator to whoever writes the records. It would not remove it. Anchoring the head externally removes the operator from the picture for a fraction of the work, which is why it is the direction chosen for Sprint 4.

@@ -105,6 +105,14 @@ Identifiers are unique within their category: `FR` functional, `UR` usability, `
 | FR54 | AFTER a custody transfer is initiated THE OriginPass system SHOULD send an email to the receiving account requesting acceptance of the transfer | Should | 4 |
 | FR55 | AFTER a product is revoked THE OriginPass system COULD send an email to the current holder of that product stating the stored reason | Could | 4 |
 
+### Integrity
+
+| ID | Requirement | Priority | Sprint |
+|---|---|---|---|
+| FR56 | AFTER a day on which any signed record was written THE OriginPass system SHALL publish the head of the integrity chain to a service outside the operator's control, so that a later rebuild of the chain can be shown not to match what was published | Must | 4 |
+
+FR56 was added on 12 August 2026, after the others. Signing and chaining make tampering by anyone holding only the database detectable, but not by whoever runs the server, who holds the signing key as well. Publishing the head of the chain externally is what closes that, and the reasoning is on the [Domain Model](Domain-Model) page. It is the one requirement here that was found by attacking the system rather than by describing it.
+
 ---
 
 ## 2.2 Usability requirements
@@ -147,9 +155,9 @@ Identifiers are unique within their category: `FR` functional, `UR` usability, `
 
 | Category | Must | Should | Could | Total |
 |---|---|---|---|---|
-| Functional | 39 | 13 | 3 | 55 |
+| Functional | 40 | 13 | 3 | 56 |
 | Usability | 6 | 3 | 1 | 10 |
 | Logical database | 11 | 1 | 0 | 12 |
-| **Total** | **56** | **17** | **4** | **77** |
+| **Total** | **57** | **17** | **4** | **78** |
 
 The course template asks for at least 27 functional, 6 usability and 6 logical database requirements for a team of three. This specification covers the product as a whole rather than a target count, and exceeds the largest team size defined in the template.
