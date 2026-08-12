@@ -18,13 +18,18 @@ The project is being built for ST0251 Proyecto Integrador 1, 2026-2, at Universi
 | [Requirements Prioritisation](Requirements-Prioritisation) | MoSCoW prioritisation and sprint assignment |
 | [Domain Model](Domain-Model) | Entities, relationships and state machines |
 | [Deliverable 1](Deliverable-1) | Project definition and software requirements specification |
+| [Sprint 1 Review](Sprint-1-Review) | What was committed, what was delivered and how it was verified |
 | [Weekly Meetings](Weekly-Meetings) | Weekly progress records |
 | [Retrospectives](Retrospectives) | What to continue, start and stop doing |
 | [Activities and Homeworks](Activities-and-Homeworks) | Class assignments |
 
 ## Current status
 
-Sprint 1 of 4. The sprint calendar set by the course is:
+Sprint 1 is closed. All eighteen committed requirements were delivered and are covered by eighty automated tests running against PostgreSQL; the detail is on the [Sprint 1 Review](Sprint-1-Review) page. The application currently supports accounts, company applications and the administrator's review of them. Product registration, the public verification page, custody transfers and the analytics follow in later sprints.
+
+The largest open item is the primary research on the [Problem Validation](Problem-Validation) page, which has not yet been carried out.
+
+The sprint calendar set by the course is:
 
 | Sprint | Dates | Review |
 |---|---|---|

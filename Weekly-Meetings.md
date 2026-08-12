@@ -6,6 +6,30 @@ Entries are listed with the most recent first.
 
 ---
 
+## Week 5 — 5 to 11 August 2026
+
+**What was done**
+
+- Published the fourteen documentation pages to the wiki and recorded the seventy-seven requirements as issues in the backlog, one per requirement, with acceptance criteria written for the eighteen in Sprint 1.
+- Wrote the elevator pitch.
+- Built the Django application: the project skeleton, the whole domain model across five apps, and the views, forms and templates for the eighteen Sprint 1 requirements.
+- Wrote eighty tests, one or more per acceptance criterion, and ran them against PostgreSQL.
+- Closed the eighteen Sprint 1 issues, each with the commit and the test that verifies it.
+- Held the Sprint 1 review and wrote the retrospective. See [Sprint 1 Review](Sprint-1-Review).
+
+**What comes next**
+
+- Run the producer interviews and the buyer survey on the [Problem Validation](Problem-Validation) page.
+- Start Sprint 2: product registration, passport codes and QR, and the public verification page.
+- Add continuous integration so the test suite runs on every push rather than only when I remember.
+
+**What is blocking**
+
+- Primary research still has not started. It has been on the plan since week 4 and did not move, so the four assumptions behind the product are still untested. Nothing in the code depends on it, which is exactly why it keeps being postponed, and it is the item most likely to invalidate work already done.
+- Weeks 1 to 3 of this page are still empty and were not written at the time.
+
+---
+
 ## Week 4 — 29 July to 4 August 2026
 
 **What was done**

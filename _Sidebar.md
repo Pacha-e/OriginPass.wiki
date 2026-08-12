@@ -8,7 +8,6 @@
 **Definition**
 - [Product Vision Board](Product-Vision-Board)
 - [Problem Validation](Problem-Validation)
-- [Elevator Peach](Elevator-Peach)
 
 **Requirements**
 - [Requirements Specification](Requirements-Specification)
@@ -17,6 +16,9 @@
 
 **Deliverables**
 - [Deliverable 1](Deliverable-1)
+
+**Sprints**
+- [Sprint 1 Review](Sprint-1-Review)
 
 **Tracking**
 - [Weekly Meetings](Weekly-Meetings)

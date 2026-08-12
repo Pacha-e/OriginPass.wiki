@@ -11,8 +11,8 @@ Class activities, in the order they were set.
 | 5 | Elaborate the product vision board for your project | 14 July | Done | [Product Vision Board](Product-Vision-Board) |
 | 6 | Requirements prioritisation, selecting the twenty most relevant | 21 July | Done | [Requirements Prioritisation](Requirements-Prioritisation) |
 | 7 | Requirements written with the specification template | 21 July | Done | [Requirements Specification](Requirements-Specification) |
-| 8 | Backlog in GitHub Projects | 28 July | In progress | [Backlog](https://github.com/users/Pacha-e/projects/1) |
-| 9 | Elevator pitch | 4 August | *to be completed* | Below |
+| 8 | Backlog in GitHub Projects | 28 July | Done | [Backlog](https://github.com/users/Pacha-e/projects/1) |
+| 9 | Elevator pitch | 4 August | Done | Below |
 
 ---
 
@@ -32,10 +32,24 @@ Technique applied: MoSCoW. The twenty most relevant requirements, the reasoning 
 
 Seventy-seven requirements written with the six-slot template, on the [Requirements Specification](Requirements-Specification) page.
 
+## Activity 8 — Backlog in GitHub Projects
+
+Seventy-seven issues, one per requirement, numbered so that issue #N is the Nth requirement. Each carries labels for its sprint, its MoSCoW priority and its kind. The eighteen Sprint 1 issues were written with acceptance criteria and are now closed, each with the commit and the test that verifies it.
+
 ## Activity 9 — Elevator pitch
 
-*To be completed.*
-
-Draft to work from:
-
-> Buying a genuine product means trusting whoever is selling it. For crafts with a protected origin, that trust is misplaced often enough to cost producers their sales and their reputation, because a machine-made copy sells beside the real thing and looks close enough. OriginPass gives every single unit a passport that can be checked from a QR code, by anyone, with no app and no account. Producers prove that a specific item is theirs, buyers check before they pay, and every handover from workshop to shelf is recorded and cannot be rewritten.
+> How can you be sure that what you are buying is actually authentic?
+>
+> The truth is that, in most cases, there is no easy way to prove it. Everything comes down to trust: trusting what the seller says, the label, or the packaging.
+>
+> The problem is that an imitation can look exactly like the original product. A buyer may end up paying for something fake, while legitimate companies and artisans lose sales and credibility.
+>
+> That is why I created OriginPass, a platform that allows companies and artisans to generate a unique digital passport for every product.
+>
+> By simply scanning a QR code, anyone can see who made the product, where it comes from, and the journey it has taken.
+>
+> I am also aware that a QR code can be copied. That is why OriginPass records scans and transfers to detect possible suspicious activity.
+>
+> I am currently looking for companies or artisans interested in testing OriginPass with real products.
+>
+> Because buying something authentic should not depend only on trust.
