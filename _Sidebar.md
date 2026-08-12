@@ -9,6 +9,7 @@
 - [Product Vision Board](Product-Vision-Board)
 - [Elevator Pitch](Elevator-Pitch)
 - [Problem Validation](Problem-Validation)
+- [Primary Research Plan](Primary-Research-Plan)
 
 **Requirements**
 - [Requirements Specification](Requirements-Specification)

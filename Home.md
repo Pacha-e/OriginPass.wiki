@@ -15,6 +15,7 @@ The project is being built for ST0251 Proyecto Integrador 1, 2026-2, at Universi
 | [Product Vision Board](Product-Vision-Board) | Vision, target group, needs, product and business goals |
 | [Elevator Pitch](Elevator-Pitch) | The pitch, in one minute |
 | [Problem Validation](Problem-Validation) | Evidence collected to confirm the problem is real |
+| [Primary Research Plan](Primary-Research-Plan) | The survey, the interview channels and the message to send |
 | [Requirements Specification](Requirements-Specification) | Functional, usability and logical database requirements |
 | [Requirements Prioritisation](Requirements-Prioritisation) | MoSCoW prioritisation and sprint assignment |
 | [Domain Model](Domain-Model) | Entities, relationships and state machines |
