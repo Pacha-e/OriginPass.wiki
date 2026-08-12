@@ -20,6 +20,7 @@
 
 **Sprints**
 - [Sprint 1 Review](Sprint-1-Review)
+- [Sprint 2 Plan](Sprint-2-Plan)
 
 **Tracking**
 - [Weekly Meetings](Weekly-Meetings)
