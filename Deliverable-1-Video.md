@@ -110,20 +110,45 @@ Then, on screen, in this order:
 
 Steps 3, 7 and 11 are the ones worth pausing on: each is a requirement the video names.
 
-## Production notes
+## How it is produced
 
-**Screen recording.** OBS Studio is the safe choice: free, open source, no watermark, no time limit, and it records the screen and the microphone as separate tracks so the narration can be fixed without re-recording the screen. Windows also has a built-in capture on `Win + Alt + R`, which is enough if the recording is done in one take.
+The video is built by a script rather than recorded by hand. `video/` in the code repository holds the pipeline; `video/README.md` explains each part.
 
-**Resolution.** Record at 1920 by 1080. Before recording, set the browser zoom so text is legible when the video is scaled down — around 125 per cent for a 1080p capture.
+| Stage | What it does |
+|---|---|
+| `narrate.py` | Speaks each section in Colombian Spanish and measures how long the speech turned out to be |
+| `slides.py` | Builds each slide as HTML and renders it in a headless browser at 1920×1080 |
+| `record_demo.py` | Drives the real application through a browser and records the walkthrough |
+| `assemble.py` | Composites the three and writes the MP4 and a subtitle file |
 
-**Narration.** Record the voice in a separate pass over the finished screen capture rather than talking while clicking. Clicking and explaining at the same time is what produces the long silences and the stumbles.
+```bash
+docker compose up -d db && python manage.py migrate && python manage.py seed_demo
+python manage.py runserver 8765     # in one terminal
+python video/build.py               # in another
+```
 
-**Editing.** Both of these are free and enough for a cut of this length: Shotcut and DaVinci Resolve. Shotcut is faster to learn; Resolve does more than this video needs.
+**No duration is written by hand.** Each section is spoken first and timed; every slide is then held for exactly as long as its own narration, and the walkthrough is fitted to the narration that plays over it. Changing a sentence in the script re-times the whole video on the next build. This is the reason for building it this way rather than editing a timeline: the video can be regenerated whenever the product or the script changes, at no cost.
 
-**Slides.** Sections 1, 2, 3 and 5 are slides. Any tool produces them; what matters is that the ten requirements in section 5 are readable at video resolution, which means the table on one slide per five rows rather than all ten at once.
+**The narration voice** is `es-CO-GonzaloNeural`, a Colombian Spanish neural voice, spoken 8 per cent below the default rate. To narrate it in your own voice instead, drop one audio file per section into `video/build/audio/` under the same names and run the pipeline without the narration stage.
 
-**Before uploading.** Watch it once at full length. The two things that most often go wrong are audio that clips on the first sentence and a demo segment that runs past its slot because a page was slow to load.
+## Current build
+
+| | |
+|---|---|
+| Length | 6 minutes 8 seconds, inside the five to seven the deliverable asks for |
+| Resolution | 1920×1080, 30 fps, H.264 with AAC audio |
+| Size | 10.4 MB |
+| Subtitles | `OriginPass-Entrega-1.srt`, 60 cues covering the whole video |
+| Sections | 11 slides and one recorded walkthrough of the running application |
+
+### One known gap
+
+The narration is in Spanish and the interface shown in the walkthrough is still in English. Rendering the interface in Spanish is UR04, which belongs to Sprint 2, so this is the state the product is genuinely in rather than something hidden. Once that requirement is delivered, rebuilding the video with one command picks up the translated interface without any of the narration or the slides being touched.
+
+## Before submitting
+
+Watch it once at full length. Check that the walkthrough segment still matches what the narration says over it, since the two are timed independently and a change to either moves the alignment.
 
 ## Link
 
-*To be added once recorded.*
+*To be added once uploaded.*
