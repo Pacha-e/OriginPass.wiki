@@ -17,6 +17,7 @@
 
 **Deliverables**
 - [Deliverable 1](Deliverable-1)
+- [Deliverable 1 Video](Deliverable-1-Video)
 
 **Sprints**
 - [Sprint 1 Review](Sprint-1-Review)

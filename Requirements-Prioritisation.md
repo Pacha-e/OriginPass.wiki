@@ -85,7 +85,9 @@ This is the honest position: **the Must set is at the limit of what one person c
 7. FR34 verification rate limiting
 8. FR06 password reset
 
-**Second, Sprint 1 code carries over by design.** Sprint 1 formally holds 18 requirements, but only one week of it remains and Deliverable 1 consumes it. The committed Sprint 1 scope is therefore the documentation, the Django project foundation and the data model. The account and company-application requirements move into the first week of Sprint 2. Recording the carry-over now is more useful than reporting a missed sprint later.
+**Second, a carry-over into Sprint 2 was planned and then did not happen.** With one week of Sprint 1 left and Deliverable 1 consuming it, the plan was to commit only the documentation, the Django foundation and the data model, and to move the account and company-application requirements into the first week of Sprint 2. In the event all eighteen were delivered inside the sprint, together with eighty tests covering their acceptance criteria. See the [Sprint 1 Review](Sprint-1-Review).
+
+The lesson recorded on the [Retrospectives](Retrospectives) page is not that the estimate was pessimistic. It is that the whole sprint's code landed in its final days, which left no room for anything to go wrong. The plan to carry work over was sound; what made it unnecessary was a schedule that should not be repeated.
 
 ## Requirements explicitly out of scope
 

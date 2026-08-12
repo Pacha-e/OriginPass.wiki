@@ -19,6 +19,7 @@ The project is being built for ST0251 Proyecto Integrador 1, 2026-2, at Universi
 | [Requirements Prioritisation](Requirements-Prioritisation) | MoSCoW prioritisation and sprint assignment |
 | [Domain Model](Domain-Model) | Entities, relationships and state machines |
 | [Deliverable 1](Deliverable-1) | Project definition and software requirements specification |
+| [Deliverable 1 Video](Deliverable-1-Video) | Script, timing and the walkthrough to record |
 | [Sprint 1 Review](Sprint-1-Review) | What was committed, what was delivered and how it was verified |
 | [Sprint 2 Plan](Sprint-2-Plan) | Sprint goal, scope, build order and risks |
 | [Weekly Meetings](Weekly-Meetings) | Weekly progress records |

@@ -103,17 +103,19 @@ The Must requirements are recorded as issues in the [project Backlog](https://gi
 
 ## 3. Video
 
-*To be completed.* Link to be added once recorded.
+The script, the timing, the walkthrough to record against the running application and the production notes are on the [Deliverable 1 Video](Deliverable-1-Video) page.
 
-Planned content, in order:
+Content, in order:
 
 1. Project and team name
 2. The problem, who has it, and what it costs them
 3. Team members
-4. The proposed solution and its value proposition
+4. The proposed solution and its value proposition, demonstrated against the running application
 5. The ten highest-priority functional requirements, taken from the [Requirements Prioritisation](Requirements-Prioritisation) page
 
 Length: between five and seven minutes.
+
+Link: *to be added once recorded.*
 
 ---
 
