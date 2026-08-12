@@ -1,4 +1,8 @@
-# OriginPass Elevator Pitch
+# Elevator Pitch
+
+Class activity 9, set on 4 August 2026.
+
+---
 
 How can you be sure that what you are buying is actually authentic?
 

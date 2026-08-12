@@ -7,6 +7,7 @@
 
 **Definition**
 - [Product Vision Board](Product-Vision-Board)
+- [Elevator Pitch](Elevator-Pitch)
 - [Problem Validation](Problem-Validation)
 
 **Requirements**

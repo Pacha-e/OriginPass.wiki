@@ -13,6 +13,7 @@ The project is being built for ST0251 Proyecto Integrador 1, 2026-2, at Universi
 | [Team](Team) | Who is working on the project and in which role |
 | [Project Overview](Project-Overview) | What the product is, who it serves, and how it works |
 | [Product Vision Board](Product-Vision-Board) | Vision, target group, needs, product and business goals |
+| [Elevator Pitch](Elevator-Pitch) | The pitch, in one minute |
 | [Problem Validation](Problem-Validation) | Evidence collected to confirm the problem is real |
 | [Requirements Specification](Requirements-Specification) | Functional, usability and logical database requirements |
 | [Requirements Prioritisation](Requirements-Prioritisation) | MoSCoW prioritisation and sprint assignment |
