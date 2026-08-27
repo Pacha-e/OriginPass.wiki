@@ -19,6 +19,7 @@ The project is being built for ST0251 Proyecto Integrador 1, 2026-2, at Universi
 | [Requirements Specification](Requirements-Specification) | Functional, usability and logical database requirements |
 | [Requirements Prioritisation](Requirements-Prioritisation) | MoSCoW prioritisation and sprint assignment |
 | [Domain Model](Domain-Model) | Entities, relationships and state machines |
+| [Component Diagram](Component-Diagram) | How the application is divided into components and what depends on what |
 | [Deliverable 1](Deliverable-1) | Project definition and software requirements specification |
 | [Deliverable 1 Video](Deliverable-1-Video) | Script, timing and the walkthrough to record |
 | [Sprint 1 Review](Sprint-1-Review) | What was committed, what was delivered and how it was verified |

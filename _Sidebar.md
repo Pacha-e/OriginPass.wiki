@@ -16,6 +16,9 @@
 - [Requirements Prioritisation](Requirements-Prioritisation)
 - [Domain Model](Domain-Model)
 
+**Architecture**
+- [Component Diagram](Component-Diagram)
+
 **Deliverables**
 - [Deliverable 1](Deliverable-1)
 - [Deliverable 1 Video](Deliverable-1-Video)
