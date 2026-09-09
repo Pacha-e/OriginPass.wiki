@@ -78,7 +78,9 @@ Five rules the requirements state about data are enforced twice: once in the mod
 
 ## 2. Mockups
 
-_To be attached: wireframes of the five Sprint 2 views._
+Source: [`docs/diagrams/mockups.drawio`](https://github.com/Pacha-e/OriginPass/blob/main/docs/diagrams/mockups.drawio)
+
+Six frames, drawn as wireframes rather than as a copy of the rendered pages: what the deliverable asks for is the structure and the interaction, not the styling. The last frame draws the verification verdict at 360 pixels, because UR01 is a requirement about that width specifically and a desktop frame cannot show it.
 
 The views the Sprint 2 requirements are reflected in, and what each one has to answer:
 
@@ -91,6 +93,8 @@ The views the Sprint 2 requirements are reflected in, and what each one has to a
 | Public verdict (FR28–FR31, UR01–UR03) | The verdict, then the product, then what the verdict means | One column, verdict first | None: the page is the answer to the scan |
 
 The public verdict view is the one that carries the usability requirements, because it is the only page a stranger reaches: it fits a 360 pixel screen (UR01), it is reached in one interaction from the scan (UR02), and it states the verdict in words and not only in colour (UR03).
+
+That last point is the one a wireframe shows better than a screenshot. The verdict is a word before it is a colour, so a reader who does not distinguish green from red gets the same answer as everyone else. The suite asserts both the word and the class that carries the colour, so neither can be removed on the assumption that the other is enough.
 
 ---
 
