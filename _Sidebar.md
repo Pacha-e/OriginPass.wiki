@@ -16,16 +16,15 @@
 - [Requirements Prioritisation](Requirements-Prioritisation)
 - [Domain Model](Domain-Model)
 
-**Architecture**
-- [Component Diagram](Component-Diagram)
-
 **Deliverables**
 - [Deliverable 1](Deliverable-1)
 - [Deliverable 1 Video](Deliverable-1-Video)
+- [Deliverable 2](Deliverable-2)
 
 **Sprints**
 - [Sprint 1 Review](Sprint-1-Review)
 - [Sprint 2 Plan](Sprint-2-Plan)
+- [Sprint 2 Review](Sprint-2-Review)
 
 **Tracking**
 - [Weekly Meetings](Weekly-Meetings)

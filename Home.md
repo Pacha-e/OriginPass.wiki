@@ -19,20 +19,23 @@ The project is being built for ST0251 Proyecto Integrador 1, 2026-2, at Universi
 | [Requirements Specification](Requirements-Specification) | Functional, usability and logical database requirements |
 | [Requirements Prioritisation](Requirements-Prioritisation) | MoSCoW prioritisation and sprint assignment |
 | [Domain Model](Domain-Model) | Entities, relationships and state machines |
-| [Component Diagram](Component-Diagram) | How the application is divided into components and what depends on what |
 | [Deliverable 1](Deliverable-1) | Project definition and software requirements specification |
 | [Deliverable 1 Video](Deliverable-1-Video) | Script, timing and the walkthrough to record |
+| [Deliverable 2](Deliverable-2) | Solution design and functionality preview |
 | [Sprint 1 Review](Sprint-1-Review) | What was committed, what was delivered and how it was verified |
 | [Sprint 2 Plan](Sprint-2-Plan) | Sprint goal, scope, build order and risks |
+| [Sprint 2 Review](Sprint-2-Review) | What was committed, what was delivered and how it was verified |
 | [Weekly Meetings](Weekly-Meetings) | Weekly progress records |
 | [Retrospectives](Retrospectives) | What to continue, start and stop doing |
 | [Activities and Homeworks](Activities-and-Homeworks) | Class assignments |
 
 ## Current status
 
-Sprint 1 is closed. All eighteen committed requirements were delivered and are covered by eighty automated tests running against PostgreSQL; the detail is on the [Sprint 1 Review](Sprint-1-Review) page. The application currently supports accounts, company applications and the administrator's review of them. Product registration, the public verification page, custody transfers and the analytics follow in later sprints.
+Sprint 2 is closed. All twenty-two committed requirements were delivered and are covered by one hundred and seventy-three automated tests running against PostgreSQL 17; the detail is on the [Sprint 2 Review](Sprint-2-Review) page.
 
-The largest open item is the primary research on the [Problem Validation](Problem-Validation) page, which has not yet been carried out.
+The application now does the thing it exists to do: an approved company registers a product and gets a QR code for it, and any buyer scans that code and reads a verdict without an account. The interface is served in Spanish. Custody transfers and the analytics follow in later sprints; their tables already exist.
+
+The largest open item is the primary research on the [Problem Validation](Problem-Validation) page, which has now been carried for three sprints and has not been carried out.
 
 The sprint calendar set by the course is:
 

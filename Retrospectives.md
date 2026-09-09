@@ -39,6 +39,37 @@ Eighteen of eighteen committed requirements delivered, verified by eighty automa
 
 ---
 
+## Sprint 2 — 12 August to 8 September 2026
+
+Twenty-two of twenty-two committed requirements delivered, verified by one hundred and seventy-three automated tests. The detail is on the [Sprint 2 Review](Sprint-2-Review) page.
+
+**Continue**
+
+- Deciding the build order by what each step unblocks rather than by requirement number. Internationalisation went first, so the interface written afterwards was written translated once instead of twice.
+- Writing the reason for a decision beside the decision. The one place the project writes Spanish at the source, `500.html`, says in the file why it is the exception, and that will still answer the question in November.
+- Measuring the requirements that state a time bound instead of assuming them.
+- Fixing the class of a bug rather than the instance. A comment served as text last sprint became a check over every template; a translation left empty became a check over every catalogue entry.
+
+**Start**
+
+- Running the suite before the last day of the sprint. The local database was unavailable for the whole of the closing work, and continuous integration was the first thing that actually ran the tests. That worked, but only because the pipeline existed; it was luck that it did.
+- Keeping the deliverable template open while working, not at the end. Two sections of Deliverable 2, the mockups and the video, were only read as requirements once the code was finished.
+- Reading the requirement text before the sprint rather than during it. UR04 was known from the start and was still the largest single piece of work in the sprint.
+
+**Stop**
+
+- Letting a refactor and a feature land in one commit. The reorganisation and the Spanish interface touched the same files, so they could not be separated afterwards, and the history is worse for it. The reorganisation should have gone first, on its own, while the suite was green.
+- Depending on one machine for verification. Docker's engine failed for the whole closing period and there was no second way to run the tests locally.
+- Carrying the primary research. It has now been carried for three sprints, which is no longer a slip; it is a decision that has never been taken deliberately.
+
+**Carried into the next sprint**
+
+- Run the producer interviews and the buyer survey. Third sprint carried.
+- Produce the Sprint 2 mockups and record the deliverable video.
+- Export the three architecture diagrams to PNG and attach them to the wiki.
+
+---
+
 ## Template for later sprints
 
 ```
