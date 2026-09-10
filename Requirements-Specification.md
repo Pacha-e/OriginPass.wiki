@@ -111,7 +111,20 @@ Identifiers are unique within their category: `FR` functional, `UR` usability, `
 |---|---|---|---|
 | FR56 | AFTER a day on which any signed record was written THE OriginPass system SHALL publish the head of the integrity chain to a service outside the operator's control, so that a later rebuild of the chain can be shown not to match what was published | Must | 4 |
 
-FR56 was added on 12 August 2026, after the others. Signing and chaining make tampering by anyone holding only the database detectable, but not by whoever runs the server, who holds the signing key as well. Publishing the head of the chain externally is what closes that, and the reasoning is on the [Domain Model](Domain-Model) page. It is the one requirement here that was found by attacking the system rather than by describing it.
+FR56 was added on 12 August 2026, after the others. Signing and chaining make tampering by anyone holding only the database detectable, but not by whoever runs the server, who holds the signing key as well. Publishing the head of the chain externally is what closes that, and the reasoning is on the [Domain Model](Domain-Model) page.
+
+### Resistance to abuse
+
+| ID | Requirement | Priority | Sprint |
+|---|---|---|---|
+| FR57 | IF more than 5 failed login attempts are submitted for one email address within 15 minutes THEN THE OriginPass system SHALL refuse each further attempt for that address for 15 minutes, answering with the same authentication error message stated in FR04 | Must | 3 |
+| FR58 | THE OriginPass system SHALL record at most 60 verification scans per source address per hour, answering each verification beyond that count with the verdict and without storing a scan record | Should | 3 |
+
+FR57 and FR58 were added on 10 September 2026. Together with FR56 they are the three requirements here that were found by attacking the system rather than by describing it, and each closes a gap the description had left open.
+
+FR57 exists because FR03 and FR04 describe what a correct login and a wrong one do, and neither says what happens when the wrong one is repeated. Passwords are stored as salted hashes under DBR11, so a stolen database does not yield them, but nothing limits how many guesses the login page itself will accept. The refusal answers with the message FR04 already specifies, so a locked address still cannot be told apart from an unknown one.
+
+FR58 exists because the public verification page is the one address in the system that must answer a stranger with no account, and FR28 to FR31 describe what it answers without bounding how often. DBR07 has it store a record of every scan, including the ones that matched no product, which is the signal FR49 needs to notice one code being scanned in two places. Unbounded, that same record is a way for anyone to grow the table at will. The verdict is still answered past the limit; only the record is dropped, because a buyer holding a real product must never be refused an answer.
 
 ---
 
@@ -155,9 +168,9 @@ FR56 was added on 12 August 2026, after the others. Signing and chaining make ta
 
 | Category | Must | Should | Could | Total |
 |---|---|---|---|---|
-| Functional | 40 | 13 | 3 | 56 |
+| Functional | 41 | 14 | 3 | 58 |
 | Usability | 6 | 3 | 1 | 10 |
 | Logical database | 11 | 1 | 0 | 12 |
-| **Total** | **57** | **17** | **4** | **78** |
+| **Total** | **58** | **18** | **4** | **80** |
 
 The course template asks for at least 27 functional, 6 usability and 6 logical database requirements for a team of three. This specification covers the product as a whole rather than a target count, and exceeds the largest team size defined in the template.
