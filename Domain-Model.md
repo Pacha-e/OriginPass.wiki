@@ -55,7 +55,7 @@ One record per physical unit, not per product line. This is the point on which t
 | category | text | |
 | origin | text | Place of manufacture |
 | image | image | Optional |
-| integrity_hash | text | Hash over the identifying fields, so later tampering is detectable |
+| integrity_hash | text | Signature over the identifying fields, keyed from outside the database, so later tampering is detectable. Not a plain hash: see below |
 | revocation_reason | text | Required when status becomes `REVOKED` (DBR12) |
 | registered_at | timestamp | |
 | updated_at | timestamp | |
@@ -183,6 +183,10 @@ A record is worth something only if a reader can tell whether it has been change
 **Signed, not hashed.** Every product carries a signature over its identifying fields, and every audit entry and custody record carries one over its own contents. The signature is an HMAC-SHA256 keyed from `SECRET_KEY`, which lives in the application's environment and not in the database. This matters: a plain hash over the same columns could be recomputed by anyone able to write to them, so an edited row could be left looking untouched. That was the state of this project until it was measured and found wanting.
 
 **Chained.** Each audit entry carries the signature of the entry before it, and each custody record the signature of the previous handover of the same product. Rewriting one row invalidates its own signature; removing one leaves a gap where the links no longer meet. Neither is prevented — a model can only refuse what goes through it, and raw SQL does not — but both become visible.
+
+**Linear, and the database says so.** A chain that forks is a chain that proves nothing, so `audit_entry_links_to_one_predecessor` and `custody_transfer_links_to_one_predecessor` make it impossible for one record to be the predecessor of two others. This is enforced rather than merely detected, because it is a shape the database can express and therefore should hold: two writers racing to append cannot both succeed, and the loser is rejected instead of forking the chain in silence.
+
+**The key can be retired without accusing the past.** Signing uses the current key; verifying accepts it and any key listed in `SECRET_KEY_FALLBACKS`. Without that, rotating the key would make every record written beforehand report as altered, and a detector that accuses everything detects nothing. A key that was never ours is still refused, so the rotation costs nothing in what this catches.
 
 **Checkable on demand.** `python manage.py verify_integrity` walks the trail, every product signature and every chain of custody, and names the first record that does not hold up.
 

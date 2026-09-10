@@ -129,4 +129,4 @@ The project is managed in GitHub at https://github.com/Pacha-e/OriginPass.
 | Projects (Backlog) | One issue per requirement, carrying its description, responsible person, iteration and status |
 | Wiki | Deliverables, weekly records, retrospectives and class activities |
 
-Requirements for Sprint 1 are recorded in the Backlog with their acceptance criteria. Weekly progress is recorded on the [Weekly Meetings](Weekly-Meetings) page, answering what was done, what comes next and what is blocking. Each sprint closes with an entry on the [Retrospectives](Retrospectives) page covering what to continue, what to start and what to stop.
+Requirements for Sprint 1 are recorded in the Backlog with their acceptance criteria. Weekly progress is recorded on the [Development Log](Development-Log) page, answering what was done, what comes next and what is blocking. Each sprint closes with an entry on the [Retrospectives](Retrospectives) page covering what to continue, what to start and what to stop.

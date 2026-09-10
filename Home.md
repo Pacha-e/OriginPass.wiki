@@ -25,7 +25,7 @@ The project is being built for ST0251 Proyecto Integrador 1, 2026-2, at Universi
 | [Sprint 1 Review](Sprint-1-Review) | What was committed, what was delivered and how it was verified |
 | [Sprint 2 Plan](Sprint-2-Plan) | Sprint goal, scope, build order and risks |
 | [Sprint 2 Review](Sprint-2-Review) | What was committed, what was delivered and how it was verified |
-| [Weekly Meetings](Weekly-Meetings) | Weekly progress records |
+| [Development Log](Development-Log) | What was built each week, what came next, what stood in the way |
 | [Retrospectives](Retrospectives) | What to continue, start and stop doing |
 | [Activities and Homeworks](Activities-and-Homeworks) | Class assignments |
 

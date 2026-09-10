@@ -18,7 +18,7 @@ Eighteen of eighteen. Every issue was closed with a comment naming the commit an
 | FR02 | Refuse an email address already in use | `RegistrationForm.clean_email` |
 | FR03 | Log in with email and password | `accounts.forms.LoginForm` |
 | FR04 | One authentication error for any bad credential | `LoginForm.clean` |
-| FR05 | Log out and end the session | `accounts.views.logout_view` |
+| FR05 | Log out and end the session | `accounts.views.log_out`, named `logout_view` when this review was written |
 | FR07 | Submit a company application | `companies.views.application_create` |
 | FR08 | Require a registry code from commercial companies | `CompanyApplicationForm.clean` |
 | FR09 | Accept artisan companies without one | `CompanyApplicationForm.clean` |

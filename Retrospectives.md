@@ -29,7 +29,7 @@ Eighteen of eighteen committed requirements delivered, verified by eighty automa
 
 - Leaving the whole sprint's code to the final days. Every requirement was delivered, but the schedule left no room for anything to go wrong, and the risk was carried rather than managed.
 - Postponing decisions that block other work. The database engine, the styling approach and the scope of the first migration were all settled on the last day; each of them could have been settled in week one at no cost.
-- Filling tracking pages retroactively. Weeks 1 to 3 of the [Weekly Meetings](Weekly-Meetings) page are still empty because the entries were not written as the weeks passed, and what happened in them is now harder to reconstruct honestly than it would have been to record.
+- Filling tracking pages retroactively. Weeks 1 to 3 of the [Development Log](Development-Log) hold no account of the work, because the entries were not written as the weeks passed and the repository did not exist yet to be read back. They are closed by saying so; what happened in them is now harder to reconstruct honestly than it would have been to record.
 
 **Carried into the next sprint**
 

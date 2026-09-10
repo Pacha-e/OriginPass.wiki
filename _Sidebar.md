@@ -27,6 +27,6 @@
 - [Sprint 2 Review](Sprint-2-Review)
 
 **Tracking**
-- [Weekly Meetings](Weekly-Meetings)
+- [Development Log](Development-Log)
 - [Retrospectives](Retrospectives)
 - [Activities and Homeworks](Activities-and-Homeworks)

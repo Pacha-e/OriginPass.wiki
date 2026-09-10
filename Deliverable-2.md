@@ -167,7 +167,7 @@ Length 4 to 5 minutes, structured as the template asks:
 
 ## 5. Project management
 
-**Weekly meetings.** [Weekly Meetings](Weekly-Meetings) — written for each week, including the two weeks of this sprint in which nothing was committed, because that gap is the fact worth recording.
+**Weekly record.** [Development Log](Development-Log) — written for each week, including the two weeks of this sprint in which nothing was committed, because that gap is the fact worth recording.
 
 **Sprint retrospective.** [Retrospectives](Retrospectives) — Sprint 2 answers what to continue, what to start and what to stop.
 
