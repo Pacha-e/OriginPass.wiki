@@ -12,7 +12,9 @@ Sprint 2 is the sprint in which OriginPass first does the thing it exists to do:
 
 The three diagrams are drawn in draw.io and kept in the repository under [`docs/diagrams/`](https://github.com/Pacha-e/OriginPass/tree/main/docs/diagrams), so that they are versioned alongside the code they describe rather than living only as images.
 
-Every version and every column name in them was read from the code, not from the plan: `requirements.txt` and `docker-compose.yml` for the deployment model, `views.py` and `urls.py` for the component model, and `models.py` for the data model.
+Every version and every column name in them was read from what is installed and running, not from the plan and not from the file that states what is acceptable: `pip list` and the image tags in `docker-compose.yml` for the deployment model, `views.py` and `urls.py` for the component model, and the running database itself, through `manage.py describe_schema`, for the data model.
+
+A WSGI server belongs on the application server and there is not one yet. Sprint 4 is where the course covers deployment and it is the sprint that adds it; naming one here before it exists would describe a system that does not run.
 
 Colour carries the same meaning in all three: blue for what Sprint 1 delivered, green for what Sprint 2 delivered, purple for what has a model but no views yet.
 
@@ -26,7 +28,7 @@ The nodes the system runs on, the software installed on each with its version, a
 |---|---|---|
 | Buyer's phone | Any browser, a camera that reads QR codes | Application server over HTTPS |
 | Company or administrator workstation | Any browser | Application server over HTTPS |
-| Application server | Python 3.12, Django 5.2, Gunicorn, WhiteNoise for static files | Database server over TCP 5432 |
+| Application server | Python 3.12, Django 5.2, and the development server Django ships | Database server over TCP 5432 |
 | Database server | PostgreSQL 17 | — |
 
 The buyer's device is drawn as a node of its own because it is the only one outside the operator's control, and the requirement that shapes the whole verification page, UR06, is a property of the link to it rather than of the server.
