@@ -41,7 +41,7 @@ Eighteen of eighteen committed requirements delivered, verified by eighty automa
 
 ## Sprint 2 — 12 August to 8 September 2026
 
-Twenty-two of twenty-two committed requirements delivered, verified by one hundred and seventy-three automated tests. The detail is on the [Sprint 2 Review](Sprint-2-Review) page.
+Twenty-two of twenty-two committed requirements delivered, verified by one hundred and seventy-nine automated tests. The detail is on the [Sprint 2 Review](Sprint-2-Review) page.
 
 **Continue**
 

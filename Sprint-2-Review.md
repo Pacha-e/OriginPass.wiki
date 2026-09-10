@@ -41,10 +41,10 @@ Twenty-two of twenty-two.
 
 ## How it was verified
 
-One hundred and seventy-three automated tests, one or more per acceptance criterion, run against PostgreSQL 17 through [continuous integration](https://github.com/Pacha-e/OriginPass/actions). Sprint 1 ended with eighty.
+One hundred and seventy-nine automated tests, one or more per acceptance criterion, run against PostgreSQL 17 through [continuous integration](https://github.com/Pacha-e/OriginPass/actions). Sprint 1 ended with eighty.
 
 ```
-Ran 173 tests in 88.666s
+Ran 179 tests in 77.723s
 OK
 ```
 

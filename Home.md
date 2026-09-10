@@ -31,7 +31,7 @@ The project is being built for ST0251 Proyecto Integrador 1, 2026-2, at Universi
 
 ## Current status
 
-Sprint 2 is closed. All twenty-two committed requirements were delivered and are covered by one hundred and seventy-three automated tests running against PostgreSQL 17; the detail is on the [Sprint 2 Review](Sprint-2-Review) page.
+Sprint 2 is closed. All twenty-two committed requirements were delivered and are covered by one hundred and seventy-nine automated tests running against PostgreSQL 17; the detail is on the [Sprint 2 Review](Sprint-2-Review) page.
 
 The application now does the thing it exists to do: an approved company registers a product and gets a QR code for it, and any buyer scans that code and reads a verdict without an account. The interface is served in Spanish. Custody transfers and the analytics follow in later sprints; their tables already exist.
 

@@ -108,10 +108,42 @@ The project is carried out individually, so every commit is by Emmanuel Hernánd
 
 **Instructions for running it** are in the [README](https://github.com/Pacha-e/OriginPass/blob/main/README.md), including the database, the environment file, the migrations, the translation catalogue and the demo dataset.
 
+### The demo data, and how it is made
+
+The demo dataset is a management command, [`seed_demo`](https://github.com/Pacha-e/OriginPass/blob/main/companies/management/commands/seed_demo.py), rather than a SQL dump or rows typed in by hand. That matters for three reasons: it is readable, it is versioned with the code, and it goes through the same model rules the application does, so it cannot create a row the application would refuse.
+
+```bash
+docker compose up -d db          # PostgreSQL 17 on localhost:5432
+python manage.py migrate
+python manage.py seed_demo       # prints every passport code and its verification path
+python manage.py runserver
+```
+
+It creates:
+
+| What | How many | Why |
+|---|---|---|
+| Administrator | 1 | The account that reviews applications |
+| Company applications | 5 | One in each of the four states, so every branch of the review has a case |
+| Passports | 4 | Issued by the two approved companies, one of them revoked so that verdict can be shown |
+| Scan history | 14 | So the verification page and the Sprint 3 analytics have something to read |
+
+The product type is never written into the data. It is derived from the company that issues the passport, exactly as the registration view derives it, so a seeded row cannot hold the crossed pair FR23 forbids. A test asserts that for every row the command writes.
+
+Every account it creates shares one known password, which it prints, so the command refuses to run with `DEBUG` off unless it is forced.
+
+**Looking at the database itself.** It is PostgreSQL 17 on `localhost:5432`, so any client opens it — the five check constraints are visible there under their own names, which is where the rules that the requirements state about data are enforced a second time:
+
+```bash
+docker compose exec db psql -U originpass -d originpass -c "\d+ companies_company"
+```
+
+`python manage.py verify_integrity` walks the signed and chained records and names the first one that does not hold up.
+
 **Continuous integration** runs on every push and every pull request: the migration check, the test suite against a real PostgreSQL 17 service, the linter and the formatter.
 
 ```
-Ran 173 tests in 88.666s
+Ran 179 tests in 77.723s
 OK
 ```
 
@@ -146,7 +178,7 @@ Length 4 to 5 minutes, structured as the template asks:
 | Sprint | Requirements | Status |
 |---|---|---|
 | 1 | 18 | Delivered, 11 August 2026 |
-| 2 | 22 | Delivered, verified by 173 automated tests |
+| 2 | 22 | Delivered, verified by 179 automated tests |
 | 3 | see the backlog | Planned |
 | 4 | see the backlog | Planned |
 

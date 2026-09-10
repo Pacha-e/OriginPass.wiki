@@ -16,7 +16,7 @@ Written the day after the sprint review date, which is itself the entry.
 - Replaced five duplicated test factories with one shared `testing/factories.py`, and the repeated company lookup in three views with a single manager method.
 - Served the whole interface in Spanish, closing UR04, the last unstarted requirement of the sprint.
 - Found and fixed a bug outside the sprint scope: an approval was applied whatever status the company held, so posting straight to that address could approve a company that had been rejected or suspended.
-- Ran the suite green against PostgreSQL 17 through continuous integration: 173 tests, up from 80 at the end of Sprint 1.
+- Ran the suite green against PostgreSQL 17 through continuous integration: 179 tests, up from 80 at the end of Sprint 1.
 - Wrote the [Sprint 2 Review](Sprint-2-Review) and this sprint's retrospective.
 
 **What comes next**
