@@ -17,6 +17,13 @@ once continuous integration passed.
 **Presentation and video:** the [Sprint Review presentation](https://github.com/Pacha-e/OriginPass/releases/download/originpass-kit-portatil-2026-10-15/OriginPass-Entrega-3-presentacion.pdf)
 and the [walkthrough of the new features](https://github.com/Pacha-e/OriginPass/releases/download/originpass-kit-portatil-2026-10-15/OriginPass-Entrega-3-recorrido.mp4); see section 4.
 
+Text and diagrams in the presentation are vectors, so every label stays sharp at any
+zoom. Each architecture model also opens on its own:
+[deployment PDF](https://github.com/Pacha-e/OriginPass/releases/download/originpass-kit-portatil-2026-10-15/deployment-model-Deployment-model.pdf),
+[components PDF](https://github.com/Pacha-e/OriginPass/releases/download/originpass-kit-portatil-2026-10-15/components-model-Component-model.pdf),
+[data PDF](https://github.com/Pacha-e/OriginPass/releases/download/originpass-kit-portatil-2026-10-15/data-model-Data-model.pdf).
+The kit adds each model as SVG and high-resolution PNG, and the original screenshots.
+
 > **Scope.** OriginPass is an MVP built on Django and PostgreSQL. Its records are signed
 > and chained in the application; anchoring the head of that chain on Monad, so that
 > verification stops depending on whoever runs the server, is the Sprint 4 goal. A
@@ -182,6 +189,15 @@ states what changed and why.
   and the walkthrough is recorded from the running application by
   [`tools/video/record_features.py`](https://github.com/Pacha-e/OriginPass/blob/main/tools/video/record_features.py),
   so both can be rebuilt whenever the product changes.
+
+The [portable kit](https://github.com/Pacha-e/OriginPass/releases/download/originpass-kit-portatil-2026-10-15/OriginPass-Portatil.zip)
+works without internet: extract it whole and open `ABRIR-KIT.html`, which links the
+presentation, each diagram, the original screenshots, the script, the feature
+walkthrough, the five launch videos and a snapshot of this wiki. `Verificar-Kit.ps1`
+checks every packaged file against `KIT-MANIFEST.json`, which records the source commit.
+`Setup-Portatil.ps1` waits for PostgreSQL, prepares the demonstration data and writes
+`ABRIR-DEMO.html` with the passport links of that machine. It needs Python 3.12 and
+Docker Desktop installed beforehand.
 
 **Verified.** Continuous integration runs the migration check, the 314 tests against
 PostgreSQL 17, the linter and the formatter on every pull request and every push to
