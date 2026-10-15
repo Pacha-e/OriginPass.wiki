@@ -74,12 +74,7 @@ Eight tables in PostgreSQL 17. **Changes in Sprint 3:**
 The rules that can be stated in SQL are held by the database as well as by the
 application: five check constraints and four unique constraints, all listed in the diagram.
 
-**Editable schema updated 15 October:** `companies.0002` adds `evidence_notes` (private)
- and `publish_consent` (boolean); both fields are now drawn as orange rows in the
- editable RDS `.drawio`. The pre-existing PNG export has **not** been regenerated
- and must not be presented as the final schema; open/export the updated `.drawio`
- on diagrams.net before presenting it. No Monad contract or chain data exists
- in this deployment.
+**Schema and rendered diagram updated 15 October:** `companies.0002` adds `evidence_notes` (private) and `publish_consent` (boolean); both are shown in orange in the editable [RDS `.drawio`](https://github.com/Pacha-e/OriginPass/blob/sprint-3-mvp/docs/diagrams/data-model.drawio) and in its [reexported PNG](https://github.com/Pacha-e/OriginPass/blob/sprint-3-mvp/docs/diagrams/export/data-model-Data-model.png). The PNG was inspected at full resolution: labels are legible and do not overlap the custody table. No Monad contract or blockchain data exists in this deployment.
 
 ---
 
