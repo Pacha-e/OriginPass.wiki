@@ -112,7 +112,7 @@ Steps 3, 7 and 11 are the ones worth pausing on: each is a requirement the video
 
 ## How it is produced
 
-The slides and the walkthrough are built by a script; **the narration is recorded by me**. `video/` in the code repository holds the pipeline and `video/README.md` explains each part.
+The slides and the walkthrough are built by a script; **the narration is recorded by me**. `tools/video/` in the code repository holds the pipeline and `tools/video/README.md` explains each part.
 
 | Stage | What it does |
 |---|---|
@@ -124,7 +124,7 @@ The slides and the walkthrough are built by a script; **the narration is recorde
 
 ### Recording it
 
-`python video/reference.py` writes `build/recording-guide.md` — twelve sections, the text to read in each, and a target length. Record one file per section into `video/voice/`, named after the section id. One file per section rather than a single take, so a section can be redone without re-recording the rest.
+`python tools/video/reference.py` writes `build/recording-guide.md` — twelve sections, the text to read in each, and a target length. Record one file per section into `tools/video/voice/`, named after the section id. One file per section rather than a single take, so a section can be redone without re-recording the rest.
 
 ### Building it
 
@@ -132,8 +132,8 @@ The slides and the walkthrough are built by a script; **the narration is recorde
 docker compose up -d db && python manage.py migrate && python manage.py seed_demo
 python manage.py runserver 8765          # in one terminal
 
-python video/build.py --preview          # silent, to check the visuals first
-python video/build.py                    # the finished video, with my narration
+python tools/video/build.py --preview    # silent, to check the visuals first
+python tools/video/build.py              # the finished video, with my narration
 ```
 
 **No duration is written by hand.** Each recording is measured, and every slide is then held for exactly as long as the sentence spoken over it; the walkthrough is stretched or compressed to fit the narration that plays over it. Re-recording a section re-times the video on the next build. That is the reason for building it this way rather than editing a timeline: the video can be regenerated whenever the product, the script or a recording changes, at no cost.

@@ -22,23 +22,24 @@ The project is being built for ST0251 Proyecto Integrador 1, 2026-2, at Universi
 | [Deliverable 1](Deliverable-1) | Project definition and software requirements specification |
 | [Deliverable 1 Video](Deliverable-1-Video) | Script, timing and the walkthrough to record |
 | [Deliverable 2](Deliverable-2) | Solution design and functionality preview |
-| [Deliverable 3](Deliverable-3) | Sprint 3 MVP, architecture, portable demo kit and open rubric gates |
-| [Videos](Videos) | Every video: five promotional cuts in Emmanuel's voice and the academic cut |
-| [Daily Log](Daily-Log) | Individual day-by-day bitácora requested by the professor instead of team-meeting minutes |
+| [Deliverable 3](Deliverable-3) | The MVP: architecture, corporate image, repository, video and project management |
+| [Videos](Videos) | The Deliverable 3 walkthrough and the five launch videos, narrated by Emmanuel |
+| [Daily Log](Daily-Log) | The individual day-by-day log the professor asked for in place of meeting minutes |
 | [Sprint 1 Review](Sprint-1-Review) | What was committed, what was delivered and how it was verified |
 | [Sprint 2 Plan](Sprint-2-Plan) | Sprint goal, scope, build order and risks |
 | [Sprint 2 Review](Sprint-2-Review) | What was committed, what was delivered and how it was verified |
+| [Sprint 3 Review](Sprint-3-Review) | What was committed, what was delivered and how it was verified |
 | [Development Log](Development-Log) | What was built each week, what came next, what stood in the way |
 | [Retrospectives](Retrospectives) | What to continue, start and stop doing |
 | [Activities and Homeworks](Activities-and-Homeworks) | Class assignments |
 
 ## Current status
 
-Sprint 3 has a [Deliverable 3 page](Deliverable-3) and an [individual daily log](Daily-Log). The Django/PostgreSQL MVP passes its 314 tests in continuous integration and is merged into `main`; every video made so far is on the [Videos](Videos) page. The laptop setup, the 4–5 minute on-camera video and the final review remain open. The QR shows the **state of a registered record**, not proof of the physical item's authenticity. Future anchoring on Monad is a roadmap, not a deployed blockchain feature. Emmanuel reports there is no direct Interactiva upload activity for this deliverable; the repository/wiki will be shown in Thursday's 9:00 a.m. class presentation.
+Sprint 3 is closed and merged into `main`: twenty-two of twenty-two requirements, and fourteen of the eighteen planned for Sprint 4, verified by 314 automated tests in continuous integration. [Deliverable 3](Deliverable-3) holds the architecture, the corporate image, the repository, the video and the project management, and the [Sprint 3 Review](Sprint-3-Review) what was delivered and how it was verified.
 
-The Spanish-language interface lets an approved formal company or informal workshop register a unit, assign a QR passport, attach one photo, offer or receive custody, and read analytics. A buyer scans the code to read the registry verdict and documented journey without an account. The informal route requires craft/provenance evidence and human review; formal firms use registry-document review. Neither route alone authenticates the physical item.
+A formal company or an informal workshop registers each unit and gets its QR passport, with a photo. The product passes from hand to hand along a signed chain of custody; a buyer scans the code and reads the verdict and the journey without an account; and the company sees where its products are verified and is warned when one of its codes turns up in two places at once. A verdict certifies the state of the record, not by itself the physical piece, and anchoring the integrity chain on Monad is the Sprint 4 goal.
 
-The largest open item is the primary research on the [Problem Validation](Problem-Validation) page, which has now been carried for three sprints and has not been carried out.
+The largest open item is the primary research on the [Problem Validation](Problem-Validation) page, which has now been carried for four sprints and has not been carried out.
 
 The sprint calendar set by the course is:
 

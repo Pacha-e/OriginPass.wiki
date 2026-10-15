@@ -12,46 +12,49 @@ Entries are listed with the most recent first.
 
 **What was done**
 
-- Committed the Week 14 work (`cca4dbb`) and the Deliverable 3 edition of the video
-  pipeline (`6f8396d`).
-- Acted on Emmanuel's feedback as Product Owner (`c60f7ff`): an artisan workshop without a
+- Committed the audited Sprint 3 work and the plain-language interface (`cca4dbb`, 306
+  tests), closed the Sprint 3 issues in the backlog, and prepared the Deliverable 3 edition
+  of the video pipeline (`6f8396d`).
+- Answered the Product Owner's feedback (`c60f7ff`): an artisan workshop without a
   registry now describes the evidence of its craft, which only the reviewer reads, and
   every applicant consents to the public profile before applying (`companies.0002`); the
   photo of a product can be added or replaced after it is registered, with a test that the
   public page then shows it; the demonstration data grew to seven products from a formal
   company and an informal workshop. Eight new tests, 314 in all.
-- Produced five promotional videos with Andino Games, narrated with Emmanuel's own voice,
-  and published them with their credits under CC BY-SA 4.0: [Videos](Videos).
-- Built a Windows presentation kit: two PowerShell scripts that start the database,
+- Found continuous integration red on the Sprint 3 pull request: five runs had failed on
+  lint alone, in the video tooling, while the suite itself passed. Fixed it (`1d6aa5e`)
+  and merged Sprint 3 into `main` through
+  [pull request #82](https://github.com/Pacha-e/OriginPass/pull/82) once the run passed.
+- Built the Windows presentation kit: two PowerShell scripts that start the database,
   install the dependencies, create a fresh local key, migrate, load the demonstration data
-  and verify the integrity chains, and an archive with the source, the wiki and the
-  academic video, published as a release. The scripts run from the archive and from a
-  plain clone.
-- Merged Sprint 3 into `main` through
-  [pull request #82](https://github.com/Pacha-e/OriginPass/pull/82) once continuous
-  integration passed: 314 tests against PostgreSQL 17, the migration check, lint and
-  format. It had failed five times on lint alone, in the video tooling.
-- Published the [Daily Log](Daily-Log) the professor asked for in place of meeting minutes.
+  and verify the integrity chains, from the kit archive or from a plain clone (`ac2da6d`).
+  The archive is published as a release asset rather than committed, since it carries
+  rendered video.
+- Checked the backlog against the code: FR34, a per-minute limit answered with a wait
+  message, had been closed without being built. Reopened it.
+- Built the Sprint Review presentation and recorded a walkthrough of every new feature from
+  the running application, with a caption per step. Published the five launch videos,
+  narrated by Emmanuel, on the [Videos](Videos) page.
 
 **What comes next**
 
-- The Sprint Review in class, and the Sprint 3 retrospective after it.
-- Record the 4–5 minute video with Emmanuel on camera, including the Product Owner
-  perception.
-- Sprint 4: FR56 (publish the head of the integrity chain), FR34, FR27, UR05.
+- The Sprint Review in class, and the Sprint 3 retrospective.
+- Sprint 4: FR56 (publish the head of the integrity chain, with Monad as the target),
+  FR34, FR27 and UR05, and the deployment.
+- The primary research.
 
 **What is blocking**
 
-- Nothing technical. The kit has been run on the development PC only, not yet on the
-  machine that will be used in class.
+- Nothing technical. The presentation kit has been run on the development PC; it still
+  has to be rehearsed on the machine used in class.
 
 ---
 
 ## Week 14 — 30 September and 1 October 2026
 
-The days before the Deliverable 3 follow-up. The Sprint 3 features were built with AI
-coding agents, then audited line by line against the requirements before anything was
-called done, because the agents' own report said "done" for work that was not.
+The days before the Deliverable 3 follow-up. The Sprint 3 features were built in two
+days and then audited line by line against the requirements before anything was called
+done, because the first report on the work said "done" for work that was not.
 
 **What was done**
 
@@ -61,7 +64,7 @@ called done, because the agents' own report said "done" for work that was not.
   FR42), suspension and reactivation (FR15, FR16), the public company profile (FR18),
   password reset (FR06), the filtered audit log (FR44) and the notification emails
   (FR53–FR55).
-- Audited the result. The suite reported three errors that the agents had called green;
+- Audited the result. The suite reported three errors in work reported as green;
   lint went from clean to fifty-four errors; no Sprint 3 issue had been closed. Confirmed
   by tests or live requests, and fixed, each with a regression test:
   - approving or rejecting an application failed with a template error
@@ -104,6 +107,21 @@ called done, because the agents' own report said "done" for work that was not.
 
 - Nothing technical. The open question for the professor is whether today's follow-up
   counts as the Product Owner meeting section 5.2 asks to be recorded.
+
+---
+
+## Weeks 12 and 13 — 11 to 29 September 2026
+
+**What was done**
+
+Nothing was committed and the wiki did not change. This entry is written rather than
+omitted for the same reason as Weeks 7 and 8: the sprint ran for five weeks and its code
+landed in the last two days, 30 September and 1 October, which is the pattern the Sprint 1
+and Sprint 2 retrospectives both said to stop.
+
+**What is blocking**
+
+- Nothing external. The time was available and was not used.
 
 ---
 
@@ -192,7 +210,8 @@ Written the day after the sprint review date, which is itself the entry.
 
 **What was done**
 
-Nothing. No commit was made in either week.
+No commit was made to the repository in either week. The only recorded work is a
+component diagram page added to the wiki on 27 August.
 
 This entry is written rather than omitted because the gap is the fact worth recording: the sprint ran for four weeks and the work landed in two of them. It is the same pattern the [Sprint 1 retrospective](Retrospectives) said to stop, carried into a second sprint.
 

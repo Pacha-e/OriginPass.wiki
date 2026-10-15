@@ -34,6 +34,8 @@ One record per company that has applied, whatever the outcome.
 | website | url | Optional |
 | logo | image | Optional |
 | registry_code | text | Required when `company_type` is `COMMERCIAL` (FR08) |
+| evidence_notes | text | The evidence of the craft an artisan workshop offers for review; required for an artisan application, read only by the reviewer (FR09) |
+| publish_consent | boolean | The applicant agrees to the public profile shown once approved (FR18) |
 | status_reason | text | Required whenever status becomes `REJECTED` or `SUSPENDED` (DBR12) |
 | submitted_at | timestamp | |
 | status_changed_at | timestamp | |
@@ -69,10 +71,15 @@ An append-only chain. Once accepted, a row is never edited (DBR06).
 | product | FK → Product | |
 | from_holder | FK → User | The holder at the time of the transfer |
 | to_holder | FK → User | |
+| transfer_code | uuid | Unique; the code the seller hands over at the sale, which the buyer uses to claim the product (FR40) |
 | state | enum | `INITIATED`, `ACCEPTED`, `DECLINED` |
-| note | text | Optional |
+| note | text | Optional; shown on the public journey |
 | created_at | timestamp | |
 | resolved_at | timestamp | Set when accepted or declined |
+| previous_hash | text | The signature of the previous accepted transfer of the same product |
+| entry_hash | text | This transfer's own signature |
+
+A product has at most one `INITIATED` transfer at a time, held by a partial unique index, so it cannot be offered to two accounts and sold twice.
 
 The current holder of a product is the `to_holder` of its most recent accepted transfer, or the owner of the registering company when no transfer has been accepted.
 
@@ -82,7 +89,7 @@ Written on every verification. Feeds the analytics (FR46 – FR49) and holds no 
 
 | Field | Type | Notes |
 |---|---|---|
-| product | FK → Product | |
+| product | FK → Product | Empty when the code matched nothing; those scans are kept too |
 | scanned_at | timestamp | |
 | region | text | Coarse geographic region, not a precise position |
 | device_category | enum | `MOBILE`, `TABLET`, `DESKTOP`, `UNKNOWN` |
@@ -100,6 +107,32 @@ Append-only. Written on every status change of a company or a product (FR43, FR4
 | target_id | integer | |
 | reason | text | |
 | created_at | timestamp | |
+| previous_hash | text | The signature of the entry before it |
+| entry_hash | text | This entry's own signature |
+
+### Alert
+
+Raised when one passport is scanned from two different regions within twenty-four hours, the sign of a photographed and reprinted QR (FR49).
+
+| Field | Type | Notes |
+|---|---|---|
+| product | FK → Product | |
+| scan | FK → ScanEvent | The scan that raised it; one alert per scan |
+| kind | enum | `DUPLICATE_SCAN` |
+| created_at | timestamp | |
+
+### LoginAttempt
+
+A streak of failed logins for one email address from one origin (FR57). Five failures within fifteen minutes lock that pair for fifteen minutes.
+
+| Field | Type | Notes |
+|---|---|---|
+| email | text | Normalised to lower case |
+| ip_address | text | |
+| failed_count | integer | |
+| first_failed_at | timestamp | Start of the current window |
+| locked_until | timestamp | Empty unless locked |
+| last_attempt | timestamp | |
 
 ## Relationships
 
@@ -108,6 +141,8 @@ User 1 ──── 0..1 Company
 Company 1 ──── * Product
 Product 1 ──── * CustodyTransfer
 Product 1 ──── * ScanEvent
+Product 1 ──── * Alert
+ScanEvent 1 ──── 0..1 Alert
 User 1 ──── * CustodyTransfer   (as from_holder and as to_holder)
 User 1 ──── * AuditEntry        (as actor)
 ```
@@ -158,7 +193,7 @@ Revocation is final. A revoked product accepts no custody transfer (FR39).
 
 ## Design notes
 
-**Why the passport code is not sequential.** A sequential or otherwise derivable code would let anyone holding one genuine code produce codes that look valid, which defeats the purpose. The code is generated from a cryptographically secure random source and is long enough that guessing is impractical. Rate limiting on the verification endpoint (FR34) closes the remaining avenue of probing the code space in bulk.
+**Why the passport code is not sequential.** A sequential or otherwise derivable code would let anyone holding one genuine code produce codes that look valid, which defeats the purpose. The code is generated from a cryptographically secure random source and is long enough that guessing is impractical. Rate limiting on the verification endpoint (FR34, Sprint 4) will close the remaining avenue of probing the code space in bulk; until then FR58 caps how many scan records one address can write in an hour.
 
 **Why an unmatched code returns a uniform message.** Distinguishing "this code does not exist" from "this code exists but belongs to another company" would leak information about which codes are live. Every unmatched code gets the same answer (FR31).
 
@@ -206,4 +241,4 @@ Anchoring on a chain is therefore a reasonable **future option**, and it is the 
 
 An artisan registering a product that is not what they claim produces an immutable record of a false claim. Someone photographing a QR code and reprinting it is not stopped by any ledger. The trust in OriginPass is anchored where the claim enters the system — the verification of the company, through a Chamber of Commerce code or through a person reviewing an artisan application — and that step is human and off-chain either way. The prototype had exactly this property: `RegistroEmpresas.sol` had an `administrador` who approved companies, on chain, by hand.
 
-Moving the records onto a chain would relocate trust from the operator to whoever writes the records. It would not remove it. Anchoring the head externally removes the operator from the picture for a fraction of the work, which is why it is the direction chosen for Sprint 4.
+Moving the records onto a chain would relocate trust from the operator to whoever writes the records. It would not remove it. Anchoring the head externally removes the operator from the picture for a fraction of the work, which is why it is the direction chosen for Sprint 4, with Monad as the chain to anchor it on.

@@ -27,6 +27,7 @@
 - [Sprint 1 Review](Sprint-1-Review)
 - [Sprint 2 Plan](Sprint-2-Plan)
 - [Sprint 2 Review](Sprint-2-Review)
+- [Sprint 3 Review](Sprint-3-Review)
 
 **Tracking**
 - [Daily Log](Daily-Log)

@@ -52,9 +52,11 @@ The course fixes four sprints. Requirements were assigned so that each sprint de
 |---|---|---|---|---|---|---|
 | 1 | 15 Jul – 11 Aug | Accounts, company applications, administrator review | 14 | 1 | 3 | 18 |
 | 2 | 12 Aug – 8 Sep | Product passports, QR codes, public verification | 12 | 6 | 4 | 22 |
-| 3 | 9 Sep – 13 Oct | Chain of custody and verification analytics | 14 | 2 | 4 | 20 |
-| 4 | 14 Oct – 10 Nov | Revocation, audit, notifications, hardening, deployment | 15 | 1 | 1 | 17 |
-| | | | **55** | **10** | **12** | **77** |
+| 3 | 9 Sep – 13 Oct | Chain of custody and verification analytics | 16 | 2 | 4 | 22 |
+| 4 | 14 Oct – 10 Nov | Revocation, audit, notifications, hardening, deployment | 16 | 1 | 1 | 18 |
+| | | | **58** | **10** | **12** | **80** |
+
+FR56 (Sprint 4), FR57 and FR58 (Sprint 3) were added after this prioritisation, each found by attacking the system, and are counted here.
 
 Why this order. A product passport is meaningless unless the company issuing it has been verified, so company verification comes first. Verification by a buyer is the core value and therefore lands in Sprint 2, early enough to be exercised for the rest of the semester. The chain of custody and the analytics both feed on verification data, so they follow in Sprint 3, which is also when the course teaches analytics. Revocation, audit and deployment close the product in Sprint 4, matching the deployment sessions.
 
@@ -84,6 +86,8 @@ This is the honest position: **the Must set is at the limit of what one person c
 6. FR44 audit log filtering
 7. FR34 verification rate limiting
 8. FR06 password reset
+
+None of it had to be dropped. By the end of Sprint 3, FR40, FR44, FR51, FR52, FR55 and FR06 were built; FR27 and FR34 remain open in Sprint 4.
 
 **Second, a carry-over into Sprint 2 was planned and then did not happen.** With one week of Sprint 1 left and Deliverable 1 consuming it, the plan was to commit only the documentation, the Django foundation and the data model, and to move the account and company-application requirements into the first week of Sprint 2. In the event all eighteen were delivered inside the sprint, together with eighty tests covering their acceptance criteria. See the [Sprint 1 Review](Sprint-1-Review).
 

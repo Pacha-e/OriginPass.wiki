@@ -70,6 +70,51 @@ Twenty-two of twenty-two committed requirements delivered, verified by one hundr
 
 ---
 
+## Sprint 3 — 9 September to 13 October 2026
+
+Twenty-two of twenty-two committed requirements delivered, and fourteen of the eighteen
+planned for Sprint 4, verified by three hundred and fourteen automated tests. The detail
+is on the [Sprint 3 Review](Sprint-3-Review) page.
+
+**Continue**
+
+- Auditing the work against the requirements before calling it done. The first report on
+  Sprint 3 said done; the audit found an approval that failed, a public page that showed
+  the buyers' emails and a claim that moved nothing, and each was fixed with a test
+  written first.
+- Answering feedback the day it arrives. The professor's point about the rural artisan on
+  1 October was in the interface the same day.
+- Putting a rule in the database whenever the database can hold it. One open offer per
+  product is a partial unique index, so two simultaneous requests cannot sell a product
+  twice.
+- Letting continuous integration decide the merge. Sprint 3 reached `main` only once the
+  run on its pull request passed.
+
+**Start**
+
+- Watching the integration runs on the sprint branch, not only on `main`. The Sprint 3
+  pull request failed five times on lint before anyone looked.
+- Checking each issue against the code when closing it. Thirty-seven issues closed in
+  three minutes with one generic comment included FR34, which had not been built.
+- Keeping generated files out of the repository from the start. The presentation archive,
+  which carries a rendered video, was committed six times in one evening before it moved
+  to a release.
+
+**Stop**
+
+- Letting a sprint's code land in its last two days. Weeks 12 and 13 have no commit; it is
+  the third sprint with the same shape.
+- Carrying the primary research. Fourth sprint carried.
+
+**Carried into the next sprint**
+
+- FR56, publishing the head of the integrity chain outside the server, with Monad as the
+  target; FR34, FR27 and UR05; the deployment.
+- Run the producer interviews and the buyer survey.
+- Rehearse the presentation kit on the machine used in class before each review.
+
+---
+
 ## Template for later sprints
 
 ```

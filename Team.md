@@ -8,7 +8,7 @@ Team number 1 — OriginPass.
 
 The project is carried out individually. This arrangement was raised with the professor and approved before Deliverable 1.
 
-## Roles for Sprint 1
+## Roles
 
 | Role | Holder | Responsibility |
 |---|---|---|

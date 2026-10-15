@@ -38,6 +38,8 @@ Identifiers are unique within their category: `FR` functional, `UR` usability, `
 | FR17 | THE OriginPass system SHALL display to a company owner the current status of the application together with the reason stored for a rejection or a suspension | Must | 1 |
 | FR18 | THE OriginPass system SHOULD display a public profile page for each approved company showing its name, type, location and verification track | Should | 3 |
 
+FR09 and FR18 were extended on 15 October 2026 at the Product Owner's request. An artisan application now also describes the evidence of the craft — how the workshop works, its materials, its workspace and who can vouch for it — which only the reviewer reads, so that a manual review has something to review. Every applicant consents to the public profile of FR18 before applying.
+
 ### Product passports
 
 | ID | Requirement | Priority | Sprint |

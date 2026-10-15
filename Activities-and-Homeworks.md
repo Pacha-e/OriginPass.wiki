@@ -4,9 +4,9 @@ Class activities, in the order they were set.
 
 | # | Activity | Session | Status | Where it lives |
 |---|---|---|---|---|
-| 1 | Product vision board for Flik's project, "The Fake Bird" | 14 July | *to be completed* | Below |
-| 2 | Analyse the product vision of "The Fake Bird" | 14 July | *to be completed* | Below |
-| 3 | Analyse the product vision board for "The Fake Bird" | 14 July | *to be completed* | Below |
+| 1 | Product vision board for Flik's project, "The Fake Bird" | 14 July | Not completed | — |
+| 2 | Analyse the product vision of "The Fake Bird" | 14 July | Not completed | — |
+| 3 | Analyse the product vision board for "The Fake Bird" | 14 July | Not completed | — |
 | 4 | Write the vision of your product | 14 July | Done | [Product Vision Board](Product-Vision-Board) |
 | 5 | Elaborate the product vision board for your project | 14 July | Done | [Product Vision Board](Product-Vision-Board) |
 | 6 | Requirements prioritisation, selecting the twenty most relevant | 21 July | Done | [Requirements Prioritisation](Requirements-Prioritisation) |
@@ -30,11 +30,11 @@ Technique applied: MoSCoW. The twenty most relevant requirements, the reasoning 
 
 ## Activity 7 — Requirements using the template
 
-Seventy-seven requirements written with the six-slot template, on the [Requirements Specification](Requirements-Specification) page.
+Eighty requirements written with the six-slot template, on the [Requirements Specification](Requirements-Specification) page. Seventy-seven were written for the activity; FR56, FR57 and FR58 were added later, each with the reason it was added.
 
 ## Activity 8 — Backlog in GitHub Projects
 
-Seventy-seven issues, one per requirement, numbered so that issue #N is the Nth requirement. Each carries labels for its sprint, its MoSCoW priority and its kind. The eighteen Sprint 1 issues were written with acceptance criteria and are now closed, each with the commit and the test that verifies it.
+Eighty issues, one per requirement. Up to FR55, UR10 and DBR12 the issue number follows the requirement order; FR56, FR57 and FR58 are issues #78, #80 and #81. Each carries labels for its sprint, its MoSCoW priority and its kind, and its acceptance criteria. Every Sprint 1, 2 and 3 issue is closed against the tests that verify it.
 
 ## Activity 9 — Elevator pitch
 

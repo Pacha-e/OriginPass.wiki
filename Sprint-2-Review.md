@@ -66,7 +66,7 @@ The one exception is `templates/500.html`, whose Spanish is written directly in 
 
 ## Work done that the sprint did not ask for
 
-**The repository was reorganised.** Each app now owns its own templates and its own tests; `config` holds configuration and nothing else, so the landing page moved to a `pages` app; the video tooling moved to `tools/`. Five near-identical company and product factories, one per test module, became one `testing/factories.py`.
+**The repository was reorganised.** Each app now owns its own templates and its own tests; `config` holds configuration and nothing else, so the landing page moved to a `pages` app; the video tooling moved to `tools/`. Five near-identical company and product factories, one per test module, became one `test_support/factories.py`.
 
 **A status change is now checked against the status it is made from.** `review_approve` approved whatever company it was given, so an administrator posting straight to that address could approve a company that had been rejected or suspended, with no record of the decision in between. Each transition now names the statuses it may be made from, the view reports the refusal instead of failing, and the review page stops offering a decision that has already been taken.
 
