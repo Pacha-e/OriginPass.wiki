@@ -20,6 +20,7 @@
 - [Deliverable 1](Deliverable-1)
 - [Deliverable 1 Video](Deliverable-1-Video)
 - [Deliverable 2](Deliverable-2)
+- [Deliverable 3](Deliverable-3)
 
 **Sprints**
 - [Sprint 1 Review](Sprint-1-Review)
@@ -27,6 +28,7 @@
 - [Sprint 2 Review](Sprint-2-Review)
 
 **Tracking**
+- [Daily Log](Daily-Log)
 - [Development Log](Development-Log)
 - [Retrospectives](Retrospectives)
 - [Activities and Homeworks](Activities-and-Homeworks)

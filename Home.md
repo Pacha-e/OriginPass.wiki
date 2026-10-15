@@ -22,6 +22,8 @@ The project is being built for ST0251 Proyecto Integrador 1, 2026-2, at Universi
 | [Deliverable 1](Deliverable-1) | Project definition and software requirements specification |
 | [Deliverable 1 Video](Deliverable-1-Video) | Script, timing and the walkthrough to record |
 | [Deliverable 2](Deliverable-2) | Solution design and functionality preview |
+| [Deliverable 3](Deliverable-3) | Sprint 3 MVP, architecture, portable demo kit and open rubric gates |
+| [Daily Log](Daily-Log) | Individual day-by-day bitácora requested by the professor instead of team-meeting minutes |
 | [Sprint 1 Review](Sprint-1-Review) | What was committed, what was delivered and how it was verified |
 | [Sprint 2 Plan](Sprint-2-Plan) | Sprint goal, scope, build order and risks |
 | [Sprint 2 Review](Sprint-2-Review) | What was committed, what was delivered and how it was verified |
@@ -31,9 +33,9 @@ The project is being built for ST0251 Proyecto Integrador 1, 2026-2, at Universi
 
 ## Current status
 
-Sprint 2 is closed. All twenty-two committed requirements were delivered and are covered by one hundred and seventy-nine automated tests running against PostgreSQL 17; the detail is on the [Sprint 2 Review](Sprint-2-Review) page.
+Sprint 3 has a [Deliverable 3 page](Deliverable-3) and an [individual daily log](Daily-Log). The Django/PostgreSQL MVP has locally passed 314 tests, but the laptop setup, shorter on-camera video, and final review remain open. The QR shows the **state of a registered record**, not proof of the physical item's authenticity. Future anchoring on Monad is a roadmap, not a deployed blockchain feature. Emmanuel reports there is no direct Interactiva upload activity for this deliverable; the repository/wiki will be shown in Thursday's 9:00 a.m. class presentation.
 
-The application now does the thing it exists to do: an approved company registers a product and gets a QR code for it, and any buyer scans that code and reads a verdict without an account. The interface is served in Spanish. Custody transfers and the analytics follow in later sprints; their tables already exist.
+The Spanish-language interface lets an approved formal company or informal workshop register a unit, assign a QR passport, attach one photo, offer or receive custody, and read analytics. A buyer scans the code to read the registry verdict and documented journey without an account. The informal route requires craft/provenance evidence and human review; formal firms use registry-document review. Neither route alone authenticates the physical item.
 
 The largest open item is the primary research on the [Problem Validation](Problem-Validation) page, which has now been carried for three sprints and has not been carried out.
 
