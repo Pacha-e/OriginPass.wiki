@@ -151,8 +151,7 @@ individually, so every commit is by Emmanuel Hernández Melo.
 
 **Required, not completed:** provide an accessible YouTube or Vimeo link to a verified
 4:00–5:00 video. Emmanuel, the sole team member, must appear on camera. The existing
-7:23 academic cut is outside this range; the 56-second Andino promotional film is
-supplementary, not a replacement. No final video or public link has been verified.
+7:23 academic cut is outside this range. The [unchanged Andino promotional master](https://github.com/Pacha-e/OriginPass/releases/tag/originpass-promo-preliminar-2026-10-15) runs about 56 seconds, is distributed as a **preliminary CC BY-SA 4.0 Release asset with credits**, and has **QA FAIL**; it is supplementary, not a substitute and not evidence for its stronger authenticity claims. No compliant final academic video or public link has been verified.
 
 | Part | Length | Contents |
 |---|---|---|
