@@ -167,18 +167,15 @@ supplementary, not a replacement. No final video or public link has been verifie
 
 ### 5.1. Backlog
 
-The [Backlog](https://github.com/users/Pacha-e/projects/1) and the
-[Requirements Specification](Requirements-Specification) need to agree on acceptance
-criteria, status, tasks and the sole responsible member. The live Sprint 3 issues still
-contain acceptance-criteria placeholders; these must be completed from actual tests.
+The [Backlog](https://github.com/users/Pacha-e/projects/1) and the [Requirements Specification](Requirements-Specification) now have acceptance criteria on all 20 Sprint 3 issues; the live FR38 item was moved to Done after its non-holder refusal tests were verified. Some criteria are explicitly **pending manual evidence**: the five-second analytics target, end-to-end keyboard traversal, rendered-page contrast audit and elapsed 24-month retention cannot be inferred from the unit suite. Do not confuse an issue's Done field with all criteria having been observed.
 
 | Sprint 3 requirement | Status |
 |---|---|
-| FR18, FR32, FR33, FR35–FR37, FR39–FR40, FR46–FR50, FR57, FR58 | Marked Done on the live board; verify evidence per item |
-| FR38 | Live board says Todo despite existing code/tests; resolve explicitly |
+| FR18, FR32, FR33, FR35–FR37, FR39–FR40, FR46–FR50 | Marked Done on the live board; see individual issues for test evidence and manual checks |
+| FR38 | Done on the live board; refusal and visible reason covered by `test_a_non_holder_is_refused_with_the_reason` |
 | DBR05, DBR06, DBR07 | Done (custody and scan records, accepted transfers immutable) |
-| UR07, UR09 | Done (keyboard focus on every control, contrast measured) |
-| DBR09 (24-month retention) | Conflicting records: live board says Done; earlier draft says Open. Confirm exact acceptance evidence before selecting a status. |
+| UR07, UR09 | Done on board for implemented focus styles and documented palette ratios; full keyboard walkthrough and rendered-page audit still pending |
+| DBR09 (24-month retention) | Done on the board as a no-automatic-deletion policy; 24 elapsed months and backup recovery have not been proven and remain manual evidence gates |
 
 | Sprint 4 requirement built early | Status |
 |---|---|
