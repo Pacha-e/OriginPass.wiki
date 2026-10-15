@@ -8,6 +8,105 @@ Entries are listed with the most recent first.
 
 ---
 
+## Week 15 — 6 to 15 October 2026
+
+**What was done**
+
+- Committed the Week 14 work (`cca4dbb`) and the Deliverable 3 edition of the video
+  pipeline (`6f8396d`).
+- Acted on Emmanuel's feedback as Product Owner (`c60f7ff`): an artisan workshop without a
+  registry now describes the evidence of its craft, which only the reviewer reads, and
+  every applicant consents to the public profile before applying (`companies.0002`); the
+  photo of a product can be added or replaced after it is registered, with a test that the
+  public page then shows it; the demonstration data grew to seven products from a formal
+  company and an informal workshop. Eight new tests, 314 in all.
+- Produced five promotional videos with Andino Games, narrated with Emmanuel's own voice,
+  and published them with their credits under CC BY-SA 4.0: [Videos](Videos).
+- Built a Windows presentation kit: two PowerShell scripts that start the database,
+  install the dependencies, create a fresh local key, migrate, load the demonstration data
+  and verify the integrity chains, and an archive with the source, the wiki and the
+  academic video, published as a release. The scripts run from the archive and from a
+  plain clone.
+- Merged Sprint 3 into `main` through
+  [pull request #82](https://github.com/Pacha-e/OriginPass/pull/82) once continuous
+  integration passed: 314 tests against PostgreSQL 17, the migration check, lint and
+  format. It had failed five times on lint alone, in the video tooling.
+- Published the [Daily Log](Daily-Log) the professor asked for in place of meeting minutes.
+
+**What comes next**
+
+- The Sprint Review in class, and the Sprint 3 retrospective after it.
+- Record the 4–5 minute video with Emmanuel on camera, including the Product Owner
+  perception.
+- Sprint 4: FR56 (publish the head of the integrity chain), FR34, FR27, UR05.
+
+**What is blocking**
+
+- Nothing technical. The kit has been run on the development PC only, not yet on the
+  machine that will be used in class.
+
+---
+
+## Week 14 — 30 September and 1 October 2026
+
+The days before the Deliverable 3 follow-up. The Sprint 3 features were built with AI
+coding agents, then audited line by line against the requirements before anything was
+called done, because the agents' own report said "done" for work that was not.
+
+**What was done**
+
+- Built the chain of custody (FR35–FR40), the company analytics (FR46–FR52), the
+  duplicate-scan alert (FR49), the login lockout (FR57) and the scan cap (FR58), and the
+  Sprint 4 work that fell out of them: revocation by company and administrator (FR41,
+  FR42), suspension and reactivation (FR15, FR16), the public company profile (FR18),
+  password reset (FR06), the filtered audit log (FR44) and the notification emails
+  (FR53–FR55).
+- Audited the result. The suite reported three errors that the agents had called green;
+  lint went from clean to fifty-four errors; no Sprint 3 issue had been closed. Confirmed
+  by tests or live requests, and fixed, each with a regression test:
+  - approving or rejecting an application failed with a template error
+  - the public verification page showed the email address of every buyer in the chain
+  - claiming a piece with the two codes reported success and moved nothing; the
+    transfer code was shown nowhere, so the claim could not be made from the interface
+  - an administrator's revocation ended on a missing page
+  - accepting a transfer emailed the receiver that their product had been revoked
+  - an account that no longer held a piece could still offer it, and a piece could have
+    two open offers at once, so it could be sold twice
+  - a long header on the public page, a long email at login, or `?days=abc` in the
+    analytics answered with a server error
+  - password reset, the public profile and suspension had code but no address, and the
+    audit filters and the trend comparison had no code at all
+- Gave the product its corporate image: the logo, the slogan *El origen no se imita*, the
+  añil and caña flecha palette, and every page redesigned around it, in Spanish.
+- Updated the three diagrams with the Sprint 3 changes marked in orange.
+
+**Feedback from the follow-up (1 October)**
+
+- The professor pointed out that one of the target users is the rural artisan or
+  farmer. For them the interface has to be as simple as it can be, and every action
+  has to say what it does. Done the same day: one plain word per idea (*entregar*,
+  *código de entrega*, *anular*, *producto* instead of custody, transfer, revoke and
+  piece), a sentence explaining each button (a tooltip with a mouse, printed under
+  the button on a phone), a "?" beside each term that opens its meaning, help above
+  every form field with an example inside it, the photo field opening the phone
+  camera, 17px text, and real photographs of the crafts with their authors credited.
+- Fixed the sample passport on the home page, whose last field spilled over its own
+  border: its grid measured itself as two columns and drew one.
+
+**What comes next**
+
+- The Sprint Review and the retrospective.
+- Record the video, including the Product Owner and user perceptions it now asks for.
+- Close the Sprint 3 issues in the backlog with a reference to the test of each one.
+- Sprint 4: FR56 (publish the head of the integrity chain), FR34, FR27, UR05, DBR09.
+
+**What is blocking**
+
+- Nothing technical. The open question for the professor is whether today's follow-up
+  counts as the Product Owner meeting section 5.2 asks to be recorded.
+
+---
+
 ## Week 11 — 9 and 10 September 2026
 
 Two days, after the sprint review, spent attacking what Sprint 2 had built rather than adding to it. The sprint had closed green: twenty-two of twenty-two requirements, a passing suite, passing continuous integration. That is exactly the state in which a defect is least likely to be looked for, which is why it was worth looking.

@@ -6,7 +6,7 @@ reads a verdict with the journey of the piece, and the workshop is told when one
 codes is scanned in two places at once. Several Sprint 4 requirements were built early
 and are listed as such.
 
-Repository: https://github.com/Pacha-e/OriginPass · branch `sprint-3-mvp`
+Repository: https://github.com/Pacha-e/OriginPass · branch `main`, where Sprint 3 was merged from `sprint-3-mvp` in [pull request #82](https://github.com/Pacha-e/OriginPass/pull/82)
 
 > **Scope and verification.** The MVP uses Django/PostgreSQL, not Monad. A future product seeks direct anchoring of integrity evidence on Monad. A copied QR still resolves the same record and cannot by itself prove physical authenticity. The company application accepts unregistered artisan workshops with private craft-evidence notes for human review. This page identifies pending rubric gates rather than presenting them as completed.
 
@@ -14,13 +14,13 @@ Repository: https://github.com/Pacha-e/OriginPass · branch `sprint-3-mvp`
 
 ## 1. Architecture and data
 
-Every diagram is a draw.io file in [`docs/diagrams/`](https://github.com/Pacha-e/OriginPass/tree/sprint-3-mvp/docs/diagrams).
+Every diagram is a draw.io file in [`docs/diagrams/`](https://github.com/Pacha-e/OriginPass/tree/main/docs/diagrams).
 **What changed in Sprint 3 is drawn in orange in each one**, with its own legend entry, so
 the change can be read off the diagram as well as from the lists below.
 
 ### 1.1. Deployment diagram
 
-[`deployment-model.drawio`](https://github.com/Pacha-e/OriginPass/blob/sprint-3-mvp/docs/diagrams/deployment-model.drawio)
+[`deployment-model.drawio`](https://github.com/Pacha-e/OriginPass/blob/main/docs/diagrams/deployment-model.drawio)
 
 | Node | Software | Talks to |
 |---|---|---|
@@ -44,7 +44,7 @@ the change can be read off the diagram as well as from the lists below.
 
 ### 1.2. Component diagram
 
-[`components-model.drawio`](https://github.com/Pacha-e/OriginPass/blob/sprint-3-mvp/docs/diagrams/components-model.drawio)
+[`components-model.drawio`](https://github.com/Pacha-e/OriginPass/blob/main/docs/diagrams/components-model.drawio)
 
 One component per Django app; business rules in the models, validation in the forms,
 orchestration in the views. Each function drawn is a view reachable from the interface.
@@ -60,7 +60,7 @@ orchestration in the views. Each function drawn is a view reachable from the int
 
 ### 1.3. Data model
 
-[`data-model.drawio`](https://github.com/Pacha-e/OriginPass/blob/sprint-3-mvp/docs/diagrams/data-model.drawio)
+[`data-model.drawio`](https://github.com/Pacha-e/OriginPass/blob/main/docs/diagrams/data-model.drawio)
 
 Eight tables in PostgreSQL 17. **Changes in Sprint 3:**
 
@@ -74,18 +74,18 @@ Eight tables in PostgreSQL 17. **Changes in Sprint 3:**
 The rules that can be stated in SQL are held by the database as well as by the
 application: five check constraints and four unique constraints, all listed in the diagram.
 
-**Schema and rendered diagram updated 15 October:** `companies.0002` adds `evidence_notes` (private) and `publish_consent` (boolean); both are shown in orange in the editable [RDS `.drawio`](https://github.com/Pacha-e/OriginPass/blob/sprint-3-mvp/docs/diagrams/data-model.drawio) and in its [reexported PNG](https://github.com/Pacha-e/OriginPass/blob/sprint-3-mvp/docs/diagrams/export/data-model-Data-model.png). The PNG was inspected at full resolution: labels are legible and do not overlap the custody table. No Monad contract or blockchain data exists in this deployment.
+**Schema and rendered diagram updated 15 October:** `companies.0002` adds `evidence_notes` (private) and `publish_consent` (boolean); both are shown in orange in the editable [RDS `.drawio`](https://github.com/Pacha-e/OriginPass/blob/main/docs/diagrams/data-model.drawio) and in its [reexported PNG](https://github.com/Pacha-e/OriginPass/blob/main/docs/diagrams/export/data-model-Data-model.png). The PNG was inspected at full resolution: labels are legible and do not overlap the custody table. No Monad contract or blockchain data exists in this deployment.
 
 ---
 
 ## 2. Corporate image
 
 The full brand sheet, with the reasoning behind each choice, is
-[`docs/brand/`](https://github.com/Pacha-e/OriginPass/tree/sprint-3-mvp/docs/brand).
+[`docs/brand/`](https://github.com/Pacha-e/OriginPass/tree/main/docs/brand).
 
 **Logo.** A **P** whose bowl is concentric rings: seen from above, a sombrero vueltiao is
 rings of braided caña flecha; read again, the rings are a fingerprint, the identity that
-cannot be copied. [`originpass-logo.svg`](https://github.com/Pacha-e/OriginPass/blob/sprint-3-mvp/static/brand/originpass-logo.svg)
+cannot be copied. [`originpass-logo.svg`](https://github.com/Pacha-e/OriginPass/blob/main/static/brand/originpass-logo.svg)
 
 **Slogan.** *El origen no se imita.*
 
@@ -114,14 +114,14 @@ under the header of every page.
 
 | Screen | |
 |---|---|
-| Landing | ![](https://raw.githubusercontent.com/Pacha-e/OriginPass/sprint-3-mvp/docs/brand/screenshots/01-inicio.png) |
-| Verdict *Auténtico* with the journey of the piece | ![](https://raw.githubusercontent.com/Pacha-e/OriginPass/sprint-3-mvp/docs/brand/screenshots/05-veredicto-autentico.png) |
-| Verdict *Anulado* (revoked) with its reason | ![](https://raw.githubusercontent.com/Pacha-e/OriginPass/sprint-3-mvp/docs/brand/screenshots/06-veredicto-revocado.png) |
-| Verdict on a 360 px phone | ![](https://raw.githubusercontent.com/Pacha-e/OriginPass/sprint-3-mvp/docs/brand/screenshots/30-movil-veredicto.png) |
-| Company analytics and copy alert | ![](https://raw.githubusercontent.com/Pacha-e/OriginPass/sprint-3-mvp/docs/brand/screenshots/12-empresa-analitica.png) |
-| Passport with an open offer and its transfer code | ![](https://raw.githubusercontent.com/Pacha-e/OriginPass/sprint-3-mvp/docs/brand/screenshots/11-empresa-detalle-oferta.png) |
-| Administrator overview | ![](https://raw.githubusercontent.com/Pacha-e/OriginPass/sprint-3-mvp/docs/brand/screenshots/20-admin-panel.png) |
-| Audit log | ![](https://raw.githubusercontent.com/Pacha-e/OriginPass/sprint-3-mvp/docs/brand/screenshots/24-admin-auditoria.png) |
+| Landing | ![](https://raw.githubusercontent.com/Pacha-e/OriginPass/main/docs/brand/screenshots/01-inicio.png) |
+| Verdict *Auténtico* with the journey of the piece | ![](https://raw.githubusercontent.com/Pacha-e/OriginPass/main/docs/brand/screenshots/05-veredicto-autentico.png) |
+| Verdict *Anulado* (revoked) with its reason | ![](https://raw.githubusercontent.com/Pacha-e/OriginPass/main/docs/brand/screenshots/06-veredicto-revocado.png) |
+| Verdict on a 360 px phone | ![](https://raw.githubusercontent.com/Pacha-e/OriginPass/main/docs/brand/screenshots/30-movil-veredicto.png) |
+| Company analytics and copy alert | ![](https://raw.githubusercontent.com/Pacha-e/OriginPass/main/docs/brand/screenshots/12-empresa-analitica.png) |
+| Passport with an open offer and its transfer code | ![](https://raw.githubusercontent.com/Pacha-e/OriginPass/main/docs/brand/screenshots/11-empresa-detalle-oferta.png) |
+| Administrator overview | ![](https://raw.githubusercontent.com/Pacha-e/OriginPass/main/docs/brand/screenshots/20-admin-panel.png) |
+| Audit log | ![](https://raw.githubusercontent.com/Pacha-e/OriginPass/main/docs/brand/screenshots/24-admin-auditoria.png) |
 
 ---
 
@@ -130,29 +130,38 @@ under the header of every page.
 **Repository:** https://github.com/Pacha-e/OriginPass — the project is carried out
 individually, so every commit is by Emmanuel Hernández Melo.
 
-- [`requirements.txt`](https://github.com/Pacha-e/OriginPass/blob/sprint-3-mvp/requirements.txt) lists every library needed to run it; `requirements-dev.txt` adds the pinned linter.
-- The [README](https://github.com/Pacha-e/OriginPass/blob/sprint-3-mvp/README.md) has the commands to run it, the demo accounts and the two settings a demo depends on.
-- [`delivery/OriginPass-Portatil.zip`](https://github.com/Pacha-e/OriginPass/blob/sprint-3-mvp/delivery/OriginPass-Portatil.zip) is the Windows presentation kit. The [setup guide](https://github.com/Pacha-e/OriginPass/blob/sprint-3-mvp/delivery/LEEME-PORTATIL.md), separate PowerShell scripts and SHA-256 checksum are in the same directory. The archive includes current source, demo media and local wiki drafts, but no personal environment file, live database or virtualenv. It must be rehearsed on the actual laptop before class.
+- [`requirements.txt`](https://github.com/Pacha-e/OriginPass/blob/main/requirements.txt) lists every library needed to run it; `requirements-dev.txt` adds the pinned linter.
+- The [README](https://github.com/Pacha-e/OriginPass/blob/main/README.md) has the commands to run it, the demo accounts and the two settings a demo depends on.
+- The Windows presentation kit, `OriginPass-Portatil.zip` with its SHA-256 and the academic video, is published in the [kit release](https://github.com/Pacha-e/OriginPass/releases/tag/originpass-kit-portatil-2026-10-15). Its [setup guide](https://github.com/Pacha-e/OriginPass/blob/main/delivery/LEEME-PORTATIL.md) and the two PowerShell scripts are in `delivery/`; the scripts run from the extracted archive and from a plain clone of the repository. The archive holds the current source, the demonstration photos and the wiki pages, and no personal environment file, live database or virtualenv. It must be rehearsed on the machine used in class.
 - Emmanuel checked Interactiva and reports **no direct upload activity** for this delivery. The evidence is the GitHub repo/wiki and the class presentation; no LMS receipt is claimed.
 - `python manage.py seed_demo` builds a dataset that shows every Sprint 3 feature: a piece
   that travels workshop → distributor → private buyer, an open offer with its transfer
   code, a month of scans from several regions and a duplicate-scan alert.
 
-**Verified locally on 15 October:** 314/314 Django/PostgreSQL tests passed on the desktop; `verify_integrity` returned successfully. The portable archive was checked byte-for-byte against its source, and extracted Django `check` passed. These are **not** tests of the destination laptop or proof of a successful remote CI run. The published commit and CI result should be checked by readers in the linked Sprint 3 branch.
+**Verified on 15 October.** Continuous integration on [pull request #82](https://github.com/Pacha-e/OriginPass/pull/82) ran the 314 tests against PostgreSQL 17, the migration check, lint and format, and passed ([run](https://github.com/Pacha-e/OriginPass/actions/runs/38702483356)); the branch was then merged into `main`. On the development PC the setup script ran from a clone and `verify_integrity` reported every chain intact. Neither is a run on the machine used in class.
 
 ---
 
 ## 4. Video
 
-**Required, not completed:** provide an accessible YouTube or Vimeo link to a verified
-4:00–5:00 video. Emmanuel, the sole team member, must appear on camera. The existing
-7:23 academic cut is outside this range. The [unchanged Andino promotional master](https://github.com/Pacha-e/OriginPass/releases/tag/originpass-promo-preliminar-2026-10-15) runs about 56 seconds, is distributed as a **preliminary CC BY-SA 4.0 Release asset with credits**, and has **QA FAIL**; it is supplementary, not a substitute and not evidence for its stronger authenticity claims. No compliant final academic video or public link has been verified.
+**Pending: the video the rubric asks for has not been recorded yet.** It must run 4:00
+to 5:00, show Emmanuel, the only member, on camera, follow the structure below, and be linked here from YouTube or Vimeo. Every
+video that does exist is on the [Videos](Videos) page:
+
+- five promotional cuts narrated with Emmanuel's own voice: the reels *¿Cuál es el
+  original?*, *Cómo funciona* and *Manifiesto*, and the launch video in vertical and
+  horizontal, between 21 and 56 seconds each, published under CC BY-SA 4.0 with their
+  credits;
+- the academic cut from the project's video pipeline, 7:23, with a synthetic voice standing
+  in for Emmanuel's.
+
+None of them replaces the required video; they can be cut into it.
 
 | Part | Length | Contents |
 |---|---|---|
 | Pitch, by one member | 1:00 | Team, project name, problem, solution, where the project is and where it is going |
 | Requirements addressed | 1:00 | Chain of custody, analytics and alerts, revocation, account protection |
-| Evidence of compliance | 2:00 | The walkthrough in [`docs/GUIA-DEMO.md`](https://github.com/Pacha-e/OriginPass/blob/sprint-3-mvp/docs/GUIA-DEMO.md) |
+| Evidence of compliance | 2:00 | The walkthrough in [`docs/GUIA-DEMO.md`](https://github.com/Pacha-e/OriginPass/blob/main/docs/GUIA-DEMO.md) |
 | Product Owner perception | 1:00 | Emmanuel is the Product Owner and will record his own real assessment; no producer or buyer testimonials exist and none will be invented. |
 
 ---
@@ -193,7 +202,7 @@ Emmanuel requested: an obvious way to upload photographs for registered products
 ## 6. Sprint Review
 
 **Review not independently confirmed.** Prepare the single-member pitch and live demonstration in
-[`docs/GUIA-DEMO.md`](https://github.com/Pacha-e/OriginPass/blob/sprint-3-mvp/docs/GUIA-DEMO.md):
+[`docs/GUIA-DEMO.md`](https://github.com/Pacha-e/OriginPass/blob/main/docs/GUIA-DEMO.md):
 scan a genuine piece and read its journey, the revoked and not-found verdicts, the copy
 alert in the analytics, an offer accepted and the journey growing, a revocation by the
 administrator, and the audit log confirming the signed chain is intact.
