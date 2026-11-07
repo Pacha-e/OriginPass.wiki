@@ -177,11 +177,11 @@ states what changed and why.
   transfer code, a month of scans from several regions with a duplicate-scan alert, a
   revoked passport, a pending application, and seven products from a formal company and
   an informal workshop.
-- The Windows presentation kit is in [`delivery/`](https://github.com/Pacha-e/OriginPass/tree/main/delivery):
+- The Windows presentation kit is in [`delivery/`](https://github.com/Pacha-e/OriginPass/tree/81fbe6d16e4a9dee39cc19233db9d6156c31777b/delivery):
   two PowerShell scripts that start the database, install the dependencies, create a
   fresh local key, migrate, load the demonstration data and verify the integrity chains,
-  and a [guide](https://github.com/Pacha-e/OriginPass/blob/main/delivery/LEEME-PORTATIL.md)
-  listing everything that has to be running and open to present. The scripts run from the
+  and a [guide](https://github.com/Pacha-e/OriginPass/blob/81fbe6d16e4a9dee39cc19233db9d6156c31777b/delivery/LEEME-PORTATIL.md)
+  listing everything that has to be running and open to present; the kit was retired from `main` on 4 November, so these links point to the last commit that held it. The scripts run from the
   [kit archive](https://github.com/Pacha-e/OriginPass/releases/tag/originpass-kit-portatil-2026-10-15)
   and from a plain clone.
 - The presentation is built from

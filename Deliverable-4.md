@@ -41,7 +41,7 @@ The analytics read the scan records the public verification page writes (FR33, D
 | CSV export (FR51) | The same range | The data, ready to analyse outside the platform; cells that could run as spreadsheet formulas are neutralised | The company's own reports |
 | Platform overview (FR50) | Status of every company and product | Totals per status | Which pending applications the administrator reviews first |
 
-**Data behind it.** The figures on the deployed instance come from the demonstration dataset (`seed_demo`) and from the informal tests of 4 and 5 November. The instance has no CDN in front, so new scans record no region and the alert does not fire there; the alert shown in the demonstration is part of the dataset. The decisions in the last column are what the features are designed for, not decisions observed in users.
+**Data behind it.** The figures on the deployed instance come from the demonstration dataset (`seed_demo`) and from the informal tests of 4 and 5 November. The instance has no CDN in front, so new scans record no region and the alert does not fire there; the alert shown in the demonstration is part of the dataset. Scanning through a VPN from another country does not change this: the region is read only from the headers a CDN adds, never from the address of the request. The decisions in the last column are what the features are designed for, not decisions observed in users.
 
 ### 1.3. Project Requirements
 
@@ -296,6 +296,7 @@ One US Letter page, also as a [printable PDF](https://github.com/Pacha-e/OriginP
 - **Anchor the chain on Monad (FR56),** so that verification stops depending on whoever runs the server.
 - **Tamper-evident labels.** A label that breaks when removed, or an NFC tag, would tie the passport to the piece itself.
 - **A production deployment:** a domain of its own, a managed database with backups, an SMTP service and a CDN, which also gives the scans their region back.
+- **Send the password-reset link by email (FR06).** The reset flow is built and tested, but the link is written to the server's log; sending it waits for the SMTP service of a production deployment, planned for a later delivery.
 - **A gallery and a richer public profile** for each workshop.
 
 ---
@@ -331,7 +332,7 @@ The project has one member, so the professor asked for an individual day-by-day 
 |---|---|---|---|
 | 14 to 15 October | Answered the Product Owner's feedback of 15 October (evidence of the craft, editable photo, seven demonstration products), fixed the CI failures and merged Sprint 3 through pull request #82; built the Sprint 3 presentation and walkthrough | FR56 and the deployment | Continuous integration had failed five times on lint before anyone looked |
 | 16 October to 3 November | No commit reached `main`; the log does not reconstruct these weeks | — | The sprint's work did not move, the same shape as in earlier sprints |
-| 4 to 5 November | Deployed on AWS EC2 with HTTPS; fixed the five audit defects; password change, printable QR codes, the QR reader on the claim page; translations; the update script; this documentation | The Sprint Review; the remaining audit findings | The Learner Lab changes the public address when the instance restarts; photo reading of screen photographs |
+| 4 to 5 November | Deployed on AWS EC2 with HTTPS; fixed the five audit defects; password change, printable QR codes, the QR reader on the claim page; translations; the update script; this documentation | The Sprint Review; the remaining audit findings | The Learner Lab changed the public address when the instance restarted, fixed with an Elastic IP on 5 November; photo reading of screen photographs |
 
 **Product Owner and professor.** The Product Owner's feedback of 15 October is answered in the first row above and on the [Deliverable 3](Deliverable-3) page. The professor's instruction to deploy on AWS rather than Azure was followed on 4 and 5 November.
 
@@ -343,7 +344,7 @@ The Sprint 4 retrospective is on the [Retrospectives](Retrospectives) page. It w
 
 ## 8. Sprint Review
 
-Given in class, on the deployed application.
+To be given in class on the deployed application; the professor set the review at no more than 30 minutes.
 
 **Pitch, by Emmanuel Hernández Melo.** A copy of a vueltiao hat sells next to the original and the buyer cannot tell them apart; printed certificates are photocopied and brand checkers serve only large brands. OriginPass gives each unit its own passport, which anyone checks from its QR with no account, and records every hand the piece passes through. It is built, tested and deployed; what is missing is validation with real producers and buyers, and anchoring the record outside the server.
 
